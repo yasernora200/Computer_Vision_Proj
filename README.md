@@ -58,3 +58,11 @@ Known limits:
 ## Data
 
 MVTec AD, category `metal_nut` (Bergmann et al., CVPR 2019). Download it from the official page, extract to `raw/metal_nut/`, then run `prepare_data.ipynb`. The nut has four teeth (it is not hexagonal).
+
+
+
+
+## Team Contributions
+
+- **Member 1** — Data preparation, Gaussian smoothing, and Canny edge detection.
+- **Member 2** — Morphology, mask cleanup, and defect evaluation. See [Member 2 documentation](README_member2.md).
