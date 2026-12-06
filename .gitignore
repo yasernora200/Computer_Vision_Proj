@@ -1,0 +1,5 @@
+data/metal_nut/train_good/
+data/metal_nut/test/
+data/metal_nut/gt/
+__pycache__/
+.pytest_cache/
