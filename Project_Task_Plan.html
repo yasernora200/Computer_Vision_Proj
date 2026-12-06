@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة المشروع وتوزيع التاسكات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface2:#eef0f7; --text:#1a1d2e; --muted:#5b6078; --line:#dfe2ee;
+  --code-bg:#0f1220; --code-text:#e6e9f5;
+  --c1:#2563eb; --c2:#7c3aed; --c3:#db2777; --c4:#ea580c; --c5:#059669;
+  --c1s:#dbe7ff; --c2s:#ece3ff; --c3s:#fde0ee; --c4s:#ffe6d5; --c5s:#d5f5e8;
+  --warn:#b45309; --warn-bg:#fef3c7; --ok:#047857; --ok-bg:#d1fae5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0e18; --surface:#151829; --surface2:#1c2036; --text:#e8eaf6; --muted:#9aa0bd; --line:#2a2f4a;
+    --c1:#6ea0ff; --c2:#b49bff; --c3:#ff7fb8; --c4:#ff9d5c; --c5:#4fdba5;
+    --c1s:#172545; --c2s:#251c47; --c3s:#41142c; --c4s:#40220f; --c5s:#0f3326;
+    --warn:#fbbf24; --warn-bg:#3a2a07; --ok:#6ee7b7; --ok-bg:#0b3324;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0e18; --surface:#151829; --surface2:#1c2036; --text:#e8eaf6; --muted:#9aa0bd; --line:#2a2f4a;
+  --c1:#6ea0ff; --c2:#b49bff; --c3:#ff7fb8; --c4:#ff9d5c; --c5:#4fdba5;
+  --c1s:#172545; --c2s:#251c47; --c3s:#41142c; --c4s:#40220f; --c5s:#0f3326;
+  --warn:#fbbf24; --warn-bg:#3a2a07; --ok:#6ee7b7; --ok-bg:#0b3324;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;line-height:1.85;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(135deg,#1e2a78 0%,#5b2a9a 55%,#b4237a 100%);color:#fff;padding:48px 0 40px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px;font-size:17px}
+.hero .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:2px 12px;border-radius:99px;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid transparent}
+nav.toc a:hover{background:var(--surface2);color:var(--text)}
+nav.toc a.m1{color:var(--c1)} nav.toc a.m2{color:var(--c2)} nav.toc a.m3{color:var(--c3)} nav.toc a.m4{color:var(--c4)} nav.toc a.m5{color:var(--c5)}
+section{padding:36px 0 8px}
+h2{font-size:clamp(22px,3.6vw,30px);margin:0 0 6px;font-weight:800}
+h2 + .sub{color:var(--muted);margin:0 0 20px}
+h3{font-size:19px;margin:26px 0 8px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.note{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.note.warn{background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.note.ok{background:var(--ok-bg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.note strong{font-weight:800}
+code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;background:var(--surface2);padding:1px 7px;border-radius:6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px 16px 16px;overflow-x:auto;direction:ltr;text-align:left;font-family:'JetBrains Mono',Consolas,monospace;font-size:13.2px;line-height:1.65}
+.codebox pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.codebox .lbl{position:absolute;top:8px;left:10px;font-size:11px;color:#8b92b8;direction:ltr;font-family:'JetBrains Mono',monospace}
+.codebox button{position:absolute;top:6px;right:8px;background:#2a2f4f;color:#cfd4f2;border:0;border-radius:8px;font:600 12px 'Cairo',sans-serif;padding:3px 10px;cursor:pointer}
+.codebox button:hover{background:#3b4170}
+.codebox pre{padding-top:30px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:right;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+td code{white-space:nowrap}
+/* pipeline */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.step{flex:1 1 140px;border-radius:14px;padding:10px 12px;border:1px solid var(--line);font-size:14px;position:relative;background:var(--surface)}
+.step b{display:block;font-size:15px}
+.step small{color:var(--muted)}
+.step .who{position:absolute;top:-10px;left:10px;font-size:11px;font-weight:800;padding:0 9px;border-radius:99px;color:#fff}
+.s1{border-color:var(--c1);background:var(--c1s)} .s1 .who{background:var(--c1)}
+.s2{border-color:var(--c2);background:var(--c2s)} .s2 .who{background:var(--c2)}
+.s3{border-color:var(--c3);background:var(--c3s)} .s3 .who{background:var(--c3)}
+.s4{border-color:var(--c4);background:var(--c4s)} .s4 .who{background:var(--c4)}
+.s5{border-color:var(--c5);background:var(--c5s)} .s5 .who{background:var(--c5)}
+/* member cards */
+.member{--ac:var(--c1);--acs:var(--c1s);border:1px solid var(--line);border-top:6px solid var(--ac);background:var(--surface);border-radius:18px;padding:22px 24px;margin:18px 0}
+.member.m2{--ac:var(--c2);--acs:var(--c2s)} .member.m3{--ac:var(--c3);--acs:var(--c3s)} .member.m4{--ac:var(--c4);--acs:var(--c4s)} .member.m5{--ac:var(--c5);--acs:var(--c5s)}
+.mhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.badge{width:48px;height:48px;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.mhead h3{margin:0;font-size:22px}
+.mhead .role{color:var(--muted);font-size:15px}
+.who-name{display:inline-block;min-width:110px;border-bottom:2px dashed var(--ac);padding:0 6px;font-weight:700;color:var(--ac);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:var(--acs);color:var(--ac);border-radius:99px;padding:0 12px;font-size:13.5px;font-weight:700}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:760px){.io{grid-template-columns:1fr}}
+.io div{background:var(--acs);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.io b{color:var(--ac)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0}
+ol.steps > li{counter-increment:s;position:relative;padding:10px 54px 10px 8px;border-bottom:1px dashed var(--line)}
+ol.steps > li:last-child{border-bottom:0}
+ol.steps > li::before{content:counter(s);position:absolute;right:6px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+ol.steps > li > .t{font-weight:700;display:block}
+ol.steps > li.done .t{text-decoration:line-through;opacity:.55}
+ol.steps input[type=checkbox]{accent-color:var(--ac);margin-left:8px;transform:scale(1.15);vertical-align:middle;cursor:pointer}
+ul.tight{margin:6px 0;padding-right:20px} ul.tight li{margin:2px 0}
+.dod{background:var(--surface2);border-radius:12px;padding:12px 16px;margin-top:14px}
+.dod h4{margin:0 0 4px;font-size:15px}
+.dod ul{margin:4px 0;padding-right:20px}
+.timeline{border-right:3px solid var(--line);margin:12px 8px;padding-right:18px}
+.tl{position:relative;margin:0 0 16px}
+.tl::before{content:"";position:absolute;right:-27px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--c1);border:3px solid var(--bg)}
+.tl b{display:block}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.cov div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.cov .o{font-weight:800;border-radius:8px;padding:0 8px;color:#fff;font-size:12.5px;align-self:center;white-space:nowrap}
+.o1{background:var(--c1)} .o2{background:var(--c2)} .o3{background:var(--c3)} .o4{background:var(--c4)} .o5{background:var(--c5)}
+footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--c1)}
+.themebtn{position:fixed;left:14px;bottom:14px;z-index:30;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;font:600 13px 'Cairo',sans-serif;cursor:pointer}
+.tree{direction:ltr;text-align:left}
+@media print{
+  nav.toc,.themebtn,.codebox button{display:none}
+  body{background:#fff;color:#000}
+  .member,.card{break-inside:avoid-page}
+  header.hero{background:#1e2a78 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Smart Part Inspector &amp; 3D Relight Studio</h1>
+    <p>خطة التنفيذ الكاملة لمشروع Pattern Recognition: من تحميل الداتا لحد الويب، مع تاسكات الـ 5 أعضاء خطوة بخطوة.</p>
+    <div class="tags">
+      <span>Computer Vision كلاسيكي (من غير Deep Learning)</span>
+      <span>4 أعضاء CV + 1 ويب</span>
+      <span>Python · OpenCV · Open3D · Flask</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#overview">الفكرة</a>
+  <a href="#pipeline">الـ Pipeline</a>
+  <a href="#data">الداتا</a>
+  <a href="#contract">العقد بين الأعضاء</a>
+  <a href="#m1" class="m1">العضو 1</a>
+  <a href="#m2" class="m2">العضو 2</a>
+  <a href="#m3" class="m3">العضو 3</a>
+  <a href="#m4" class="m4">العضو 4</a>
+  <a href="#m5" class="m5">العضو 5 (ويب)</a>
+  <a href="#integration">التجميع والجدول</a>
+  <a href="#coverage">تغطية المواضيع</a>
+  <a href="#proposal">نص الـ Proposal</a>
+  <a href="#risks">المخاطر</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <h2>1. المشروع من الصفر</h2>
+  <p class="sub">إيه المشكلة، وإيه الحل، وهل فيه موديل؟</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">🎯 المشكلة</h3>
+      <p>فحص القطع الصغيرة (صواميل، مسامير، قطع إلكترونية) بالعين بطيء وبيحصل فيه أخطاء. القطعة ممكن يبقى فيها خدش أو كسر أو عيب في الشكل ومحدش ياخد باله، والقطع بتجي بزوايا ودوران مختلف.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">💡 الحل</h3>
+      <p>موقع بيرفع المستخدم عليه صورة القطعة، والنظام يشيل الـ noise، يطلّع الحدود، ينضفها، يطابق القطعة بمرجع سليم، يكتشف العيوب، يمثّل الشكل رياضياً، يبني منه نموذج 3D، ويعرضه بإضاءة Phong يتحكم فيها المستخدم.</p>
+    </div>
+  </div>
+
+  <div class="note ok"><strong>هل فيه موديل؟ لأ.</strong> مفيش Machine Learning ولا training ولا labels. المشروع كله خوارزميات Computer Vision كلاسيكية (فلاتر ومعادلات)، وده بالظبط اللي خدتوه في السكشن. الكود عبارة عن دوال Python، كل دالة بتاخد صورة أو array وترجع ناتج.</div>
+  <div class="note warn"><strong>الـ 3D هنا 2.5D مش reconstruction حقيقي.</strong> بنبني الارتفاع من الـ mask (Distance Transform) أو بنعمل extrusion. اتفقوا مع المهندسة على كده من الأول عشان محدش يتفاجئ.</div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline">
+  <h2>2. الـ Pipeline (كل خطوة ومين صاحبها)</h2>
+  <p class="sub">كل خطوة بتاخد ناتج اللي قبلها. اللون = صاحب الخطوة.</p>
+  <div class="flow">
+    <div class="step s1"><span class="who">1</span><b>تحميل الداتا</b><small>MVTec AD + تجهيزها</small></div>
+    <div class="step s1"><span class="who">1</span><b>Gaussian</b><small>إزالة الـ noise</small></div>
+    <div class="step s1"><span class="who">1</span><b>Canny</b><small>الحدود</small></div>
+    <div class="step s2"><span class="who">2</span><b>Morphology</b><small>تنضيف → mask القطعة</small></div>
+    <div class="step s3"><span class="who">3</span><b>SURF</b><small>مطابقة + Homography</small></div>
+    <div class="step s3"><span class="who">3</span><b>مقارنة بالمرجع</b><small>سليمة / معيوبة</small></div>
+    <div class="step s2"><span class="who">2</span><b>Top/Bottom-hat</b><small>خدوش وبقع</small></div>
+    <div class="step s2"><span class="who">2</span><b>Thinning · Hit-or-Miss</b><small>skeleton + زوايا</small></div>
+    <div class="step s3"><span class="who">3</span><b>Shape tables + N-gon</b><small>Vertices/Edges/Faces</small></div>
+    <div class="step s4"><span class="who">4</span><b>Point Cloud → Mesh</b><small>Open3D</small></div>
+    <div class="step s4"><span class="who">4</span><b>Phong</b><small>Point / Spot / Directional</small></div>
+    <div class="step s5"><span class="who">5</span><b>الويب</b><small>رفع + عرض + 3D viewer</small></div>
+  </div>
+</section>
+
+<!-- ================= DATA ================= -->
+<section id="data">
+  <h2>3. الداتا: التحميل والتجهيز</h2>
+  <p class="sub">المسؤول: العضو 1. الباقي ياخدوا الفولدر الجاهز منه.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">الاختيار: MVTec AD (فئة <code>metal_nut</code> + اختياري <code>screw</code>)</h3>
+    <ul class="tight">
+      <li>Dataset معروف لفحص العيوب الصناعية، فيه 15 فئة. مش هنحتاج كلها.</li>
+      <li><b>metal_nut</b> (حوالي 157 MB): الصامولة <b>سداسية</b>، يعني بتطابق N-gon بـ n=6 من Sec 4 بالظبط. وصورها ملونة وبدوران مختلف، فمناسبة لـ SURF.</li>
+      <li><b>screw</b> (حوالي 186 MB): فئة إضافية لو عايزين تنوّع.</li>
+      <li>كل فئة فيها <code>train/good</code> (سليمة) و<code>test</code> (سليمة + معيوبة حسب النوع) و<code>ground_truth</code> (mask دقيق لمكان العيب).</li>
+    </ul>
+    <div class="note warn">الصفحة الرسمية مش بتذكر الترخيص صراحةً. المعروف إن الـ dataset للاستخدام البحثي/غير التجاري، فاستخدامه في مشروع جامعي مناسب. اذكروا المصدر في التقرير: <i>Bergmann et al., "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection", CVPR 2019.</i></div>
+  </div>
+
+  <h3>خطوات التحميل</h3>
+  <ol class="steps" style="--ac:var(--c1)">
+    <li><span class="t">افتح صفحة التحميل الرسمية</span>
+      <a href="https://www.mvtec.com/company/research/datasets/mvtec-ad/downloads" target="_blank" rel="noopener">mvtec.com/…/mvtec-ad/downloads</a>. التحميل مباشر ومفيش فورم ولا تسجيل. الملفات على <code>mydrive.ch</code>.</li>
+    <li><span class="t">نزّل ملف الفئة بس، مش الـ 4.9 GB كلهم</span>
+      اضغط على <code>metal_nut.tar.xz</code> (وأيضاً <code>screw.tar.xz</code> لو عايز). ملفات الفئات منفصلة على نفس الصفحة.</li>
+    <li><span class="t">فك الضغط في فولدر <code>raw/</code></span></li>
+  </ol>
+  <div class="codebox"><span class="lbl">bash / PowerShell</span><button>نسخ</button><pre><code>mkdir raw
+mv metal_nut.tar.xz raw/ ; cd raw
+tar -xf metal_nut.tar.xz      # Windows 10+ و Linux و Mac. أو استخدم 7-Zip
+# النتيجة: raw/metal_nut/{train,test,ground_truth}</code></pre></div>
+  <div class="note ok"><b>على Google Colab:</b> انسخ "عنوان الرابط" من زرار التحميل، وبعدين: <code>!wget -O metal_nut.tar.xz "&lt;الرابط&gt;"</code> ثم <code>!tar -xf metal_nut.tar.xz</code>.</div>
+
+  <h3>سكريبت التجهيز <code>prepare_data.py</code></h3>
+  <p>الصور الأصلية كبيرة (حوالي 700 إلى 1024 بكسل). هنصغّرها لـ 512 عشان SURF والويب يبقوا أسرع، ونرتبها بالشكل اللي المشروع هيقراه.</p>
+  <div class="codebox"><span class="lbl">prepare_data.py</span><button>نسخ</button><pre><code>import cv2
+from pathlib import Path
+
+RAW  = Path("raw/metal_nut")
+OUT  = Path("data/metal_nut")
+SIZE = 512
+
+def resize_save(src: Path, dst: Path, interp=cv2.INTER_AREA):
+    img = cv2.imread(str(src), cv2.IMREAD_UNCHANGED)
+    img = cv2.resize(img, (SIZE, SIZE), interpolation=interp)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(dst), img)
+
+# 1) المرجع: أول صورة سليمة من train
+train_good = sorted((RAW / "train/good").glob("*.png"))
+resize_save(train_good[0], OUT / "reference.png")
+
+# 2) 30 صورة سليمة إضافية لضبط الـ thresholds
+for p in train_good[1:31]:
+    resize_save(p, OUT / "train_good" / p.name)
+
+# 3) صور الاختبار (good + كل نوع عيب)
+for p in (RAW / "test").rglob("*.png"):
+    resize_save(p, OUT / "test" / p.relative_to(RAW / "test"))
+
+# 4) الـ ground truth: NEAREST عشان القيم تفضل 0/255 بس
+for p in (RAW / "ground_truth").rglob("*.png"):
+    resize_save(p, OUT / "gt" / p.relative_to(RAW / "ground_truth"),
+                interp=cv2.INTER_NEAREST)
+print("done")</code></pre></div>
+
+  <h3>شكل الفولدر بعد التجهيز</h3>
+  <div class="codebox tree"><span class="lbl">data/</span><button>نسخ</button><pre><code>data/metal_nut/
+├── reference.png          # المرجع السليم
+├── train_good/            # 30 صورة سليمة (لضبط thresholds)
+├── test/
+│   ├── good/              # سليمة
+│   ├── bent/ color/ flip/ scratch/   # معيوبة حسب نوع العيب
+└── gt/
+    ├── bent/ color/ flip/ scratch/   # masks (اسم الملف: 000_mask.png)</code></pre></div>
+
+  <h3>فحص سريع إن كل حاجة سليمة</h3>
+  <div class="codebox"><span class="lbl">sanity_check.py</span><button>نسخ</button><pre><code>from pathlib import Path
+import cv2, numpy as np
+
+root = Path("data/metal_nut")
+for d in sorted((root / "test").iterdir()):
+    print(f"{d.name:10s} {len(list(d.glob('*.png')))} صورة")
+
+ref = cv2.imread(str(root / "reference.png"))
+print("reference:", ref.shape, ref.dtype)        # المتوقع (512, 512, 3) uint8
+
+m = cv2.imread(str(next((root / "gt/scratch").glob("*.png"))), 0)
+print("mask values:", np.unique(m))              # المتوقع [0 255]</code></pre></div>
+  <div class="note ok"><b>لو التحميل أو الفك فشل:</b> جرّب نسخة الـ dataset على Kaggle أو Hugging Face (مثلاً <code>Voxel51/mvtec-ad</code>)، بس غالباً بتيجي بترتيب مختلف شوية. عدّلوا <code>RAW</code> و<code>prepare_data.py</code> على حسب الترتيب.</div>
+</section>
+
+<!-- ================= CONTRACT ================= -->
+<section id="contract">
+  <h2>4. إزاي الأعضاء بيشتغلوا (كل واحد في ملفه)</h2>
+  <p class="sub">مفيش ملفات مشتركة ولا helpers. كل عضو بيكتب جزءه كله في <b>ملف واحد مستقل</b>، ويحفظ نتيجته في فولدر، والعضو اللي بعده بيقرا من الفولدر ده.</p>
+
+  <div class="card">
+    <ul class="tight">
+      <li><b>كل ملف مستقل:</b> فيه الـ imports بتاعته وبيقرا الصور بنفسه (<code>cv2.imread</code>). مفيش ملف بيعمل <code>import</code> من ملف التاني.</li>
+      <li><b>كل ملف فيه دالتين:</b> <code>main()</code> بتشغّل الجزء على الداتا كلها وتحفظ النتايج في <code>outputs/</code>، و<code>process(...)</code> بتشتغل على صورة واحدة. <code>process</code> بيستدعيها العضو 5 (الويب) في الآخر بس.</li>
+      <li><b>التواصل بالملفات:</b> العضو اللي بعدك بيقرا الصور اللي حفظتها في <code>outputs/</code> بنفس أسماء الفولدرات (مثلاً <code>outputs/part1/edges/test/scratch/000.png</code>).</li>
+      <li><b>مفيش انتظار:</b> لحد ما اللي قبلك يسلّم، جرّب ملفك على نتيجة جاهزة بسطر <code>cv2</code> بسيط جوه ملفك (مثلاً <code>cv2.Canny</code> لو محتاج edges). ده للتجربة بس.</li>
+      <li>كل الصور 512×512، والـ grayscale <code>uint8</code>، وأي mask قيمها <code>0</code> و<code>255</code> بس.</li>
+    </ul>
+  </div>
+
+  <h3>مين بيقرا إيه وبيحفظ إيه</h3>
+  <table>
+    <tr><th>العضو</th><th>الملف</th><th>بيقرا من</th><th>بيحفظ في</th><th><code>process</code> (للويب)</th></tr>
+    <tr><td>1</td><td><code>parts/part1_filters.py</code></td><td><code>data/metal_nut/</code></td><td><code>outputs/part1/blurred/</code> · <code>edges/</code></td><td><code>process(gray)</code> ← (blurred, edges)</td></tr>
+    <tr><td>2</td><td><code>parts/part2_morphology.py</code></td><td><code>outputs/part1/edges/</code> + <code>data/</code></td><td><code>outputs/part2/masks/</code> · <code>defects/</code> · <code>skeletons/</code></td><td><code>process(gray, edges)</code> ← (mask, defects, skeleton)</td></tr>
+    <tr><td>3</td><td><code>parts/part3_features_shape.py</code></td><td><code>outputs/part2/masks/</code> + <code>data/</code> + <code>reference.png</code></td><td><code>outputs/part3/diff/</code> · <code>matches/</code> · <code>results.csv</code> · <code>shape_tables.json</code></td><td><code>process(gray, mask, ref)</code> ← dict (verdict, n_inliers, diff_ratio, shape, ...)</td></tr>
+    <tr><td>4</td><td><code>parts/part4_3d_lighting.py</code></td><td><code>outputs/part2/masks/</code></td><td><code>outputs/part4/meshes/*.ply</code> · <code>renders/</code></td><td><code>process(mask)</code> ← mesh · <code>relight(mesh, light, camera)</code> ← ألوان</td></tr>
+    <tr><td>5</td><td><code>web/app.py</code> + <code>pipeline.py</code></td><td>بيستدعي الأربع <code>process</code></td><td>—</td><td>—</td></tr>
+  </table>
+
+  <h3>هيكل المشروع</h3>
+  <div class="codebox tree"><span class="lbl">project/</span><button>نسخ</button><pre><code>project/
+├── data/metal_nut/          # الداتا (تم)
+├── parts/
+│   ├── __init__.py          # فاضي
+│   ├── part1_filters.py     # عضو 1
+│   ├── part2_morphology.py  # عضو 2
+│   ├── part3_features_shape.py  # عضو 3
+│   └── part4_3d_lighting.py # عضو 4
+├── outputs/                 # كل جزء بيحفظ نتيجته هنا (متحطش على git)
+├── pipeline.py              # عضو 5: بيستدعي process بتاعة الأربعة
+└── web/app.py               # عضو 5</code></pre></div>
+  <p><small>تشغيل كل جزء من جذر المشروع: <code>python -m parts.part1_filters</code> (وبالمثل الباقي).</small></p>
+
+  <h3>شكل الرد النهائي من <code>pipeline.run</code> (العضو 5)</h3>
+  <div class="codebox"><span class="lbl">pipeline.py</span><button>نسخ</button><pre><code>{
+  "stages": {                      # كلها uint8 بحجم 512x512
+    "gray": ..., "blurred": ..., "edges": ..., "mask": ...,
+    "defect_map": ..., "aligned": ..., "diff": ...,
+    "matches": ..., "skeleton": ...
+  },
+  "verdict": "good" | "defect" | "match_failed",
+  "diff_ratio": 0.013,             # نسبة الاختلاف عن المرجع
+  "defect_area": 0.004,            # نسبة مساحة العيوب من مساحة القطعة
+  "n_inliers": 87,                 # عدد نقاط SURF الصحيحة بعد RANSAC
+  "shape": {"vertices": [...], "edges": [...], "faces": [...]},
+  "mesh":  {"vertices": ndarray(N,3), "faces": ndarray(M,3), "normals": ndarray(N,3)}
+}</code></pre></div>
+</section>
+
+<!-- ================= MEMBER 1 ================= -->
+<section id="m1">
+  <h2>5. تاسكات الأعضاء</h2>
+  <p class="sub">كل عضو: إيه اللي هيعمله، بالترتيب، ومتى يعتبر خلّص. كله بالدوال الجاهزة (OpenCV وscikit-image وOpen3D) من غير كتابة من الصفر. ممكن تكتب اسمك جنب كل عضو، وتعلّم الخطوات اللي خلصتها (بتتحفظ على المتصفح بتاعك بس).</p>
+
+  <article class="member m1">
+    <div class="mhead"><div class="badge">1</div>
+      <div><h3>العضو 1: <span class="who-name" contenteditable="true" data-k="n1">اكتب الاسم</span></h3>
+      <div class="role">الداتا + Gaussian + Canny (بالدوال الجاهزة)</div></div></div>
+    <div class="chips"><span class="chip">cv2.GaussianBlur</span><span class="chip">cv2.Canny</span><span class="chip">تجهيز الداتا</span></div>
+    <div class="io"><div><b>بياخد:</b> الصور الخام من MVTec.</div><div><b>بيسلّم:</b> الداتا الجاهزة + <code>gaussian_blur</code> + <code>canny_edges</code> لباقي الفريق.</div></div>
+    <p><b>ملفك:</b> <code>parts/part1_filters.py</code> (بالإضافة لتجهيز الداتا اللي اتعمل في <code>prepare_data</code>). بتقرا من <code>data/metal_nut/</code> وبتحفظ في <code>outputs/part1/</code>.</p>
+    <div class="note ok">اتفقنا نستخدم دوال OpenCV الجاهزة. مفيش كتابة من الصفر. شغلك هو ضبط الـ parameters وتجربتها وشرح تأثيرها.</div>
+
+    <ol class="steps">
+      <li><span class="t">حمّل الداتا وجهّزها</span> نفّذ قسم 3 (تحميل <code>metal_nut</code> وتجهيزه). تأكد إن فيه <code>reference.png</code> و<code>train_good/</code> و<code>test/</code> بأنواع العيوب و<code>gt/</code>، وارفعهم للفريق في أول يوم.</li>
+      <li><span class="t">اكتب ملفك <code>parts/part1_filters.py</code></span> ملف مستقل بيعمل Gaussian ثم Canny على كل صور الداتا ويحفظ النتايج:
+<div class="codebox"><span class="lbl">parts/part1_filters.py</span><button>نسخ</button><pre><code>import cv2, numpy as np
+from pathlib import Path
+
+DATA = Path("data/metal_nut")
+OUT = Path("outputs/part1")
+
+def process(gray, size=5, sigma=1.4, low=50, high=150):
+    """صورة واحدة: Gaussian ثم Canny. (الويب هيستدعيها)"""
+    blurred = cv2.GaussianBlur(gray, (size, size), sigma)
+    edges = cv2.Canny(blurred, low, high)            # 0/255 uint8
+    return blurred, edges
+
+def auto_thresholds(gray, sigma=0.33):
+    """thresholds أوتوماتيك من الـ median (اختياري)"""
+    med = float(np.median(gray))
+    return int(max(0, (1 - sigma) * med)), int(min(255, (1 + sigma) * med))
+
+def main():
+    paths = sorted(DATA.glob("test/**/*.png")) + sorted(DATA.glob("train_good/*.png"))
+    for p in paths:
+        gray = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
+        blurred, edges = process(gray)
+        rel = p.relative_to(DATA)                    # مثال: test/scratch/000.png
+        for name, img in (("blurred", blurred), ("edges", edges)):
+            dst = OUT / name / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(dst), img)
+    print("part1 done:", len(paths), "صورة")
+
+if __name__ == "__main__":
+    main()</code></pre></div>
+        شغّله: <code>python -m parts.part1_filters</code>. العضو 2 هيقرا <code>outputs/part1/edges/</code>.</li>
+      <li><span class="t">جرّب تأثير الـ parameters واعرضه</span>
+        <ul class="tight">
+          <li><b>Gaussian:</b> <code>sigma</code> = 0.5 / 1 / 2 / 3 و<code>size</code> = 3 / 5 / 9. شكل بيوضح إن sigma الأكبر = تنعيم أكتر وتفاصيل أقل.</li>
+          <li><b>Canny:</b> thresholds واطية (30/90) vs متوسطة (50/150) vs عالية (100/200). ولاحظ: واطية = حدود كتير + noise، عالية = حدود ناقصة.</li>
+          <li><b>مع وبدون Gaussian:</b> Canny على الصورة الخام vs بعد Gaussian. الفرق في الـ noise هو سبب وجود Gaussian في الـ pipeline.</li>
+        </ul></li>
+      <li><span class="t">اختار القيم النهائية</span> جرّبهم على 10 صور من <code>test/</code> (سليمة ومعيوبة) واختار القيم اللي بتطلّع حدود الصامولة <b>كاملة ومقفولة تقريباً</b> من غير noise كتير. حطهم كـ defaults في <code>process()</code> في ملفك.</li>
+      <li><span class="t">اتعلّم تشرح Canny بكلامك (للمناقشة)</span> مش لازم تكتبه، لكن لازم تعرف المراحل: (1) Gradient بـ Sobel، (2) Non-Maximum Suppression عشان الحافة تبقى رفيعة، (3) Double Threshold (strong وweak)، (4) Hysteresis: الـ weak بيتقبل بس لو متصل بـ strong. وGaussian: kernel بيحسب لكل بكسل متوسط مرجّح بجيرانه، والأوزان على شكل جرس.</li>
+      <li><span class="t">أشكال التقرير</span> (1) قبل وبعد Gaussian بقيم sigma مختلفة. (2) Canny بـ thresholds مختلفة. (3) Canny مع وبدون Gaussian. (4) المراحل الكاملة على صورة واحدة: original ← gray ← blur ← edges.</li>
+    </ol>
+    <div class="dod"><h4>✅ يعتبر خلّص لما:</h4><ul>
+      <li>فولدر <code>data/metal_nut</code> متاح للفريق بالشكل المتفق عليه (ومعاه <code>reference.png</code>).</li>
+      <li><code>python -m parts.part1_filters</code> بيحفظ <code>blurred/</code> و<code>edges/</code> في <code>outputs/part1/</code> لكل صور الداتا، و<code>process()</code> شغالة على أي صورة grayscale.</li>
+      <li>القيم الافتراضية في <code>process()</code> بتطلّع حدود الصامولة كاملة على 90% من صور <code>test/good</code>.</li>
+      <li>فيه 4 أشكال للتقرير.</li>
+    </ul></div>
+  </article>
+
+<!-- ================= MEMBER 2 ================= -->
+  <article class="member m2" id="m2">
+    <div class="mhead"><div class="badge">2</div>
+      <div><h3>العضو 2: <span class="who-name" contenteditable="true" data-k="n2">اكتب الاسم</span></h3>
+      <div class="role">Morphology (بالدوال الجاهزة) + اكتشاف العيوب الصغيرة</div></div></div>
+    <div class="chips"><span class="chip">cv2.dilate / erode</span><span class="chip">cv2.morphologyEx</span><span class="chip">Hit-or-Miss</span><span class="chip">Top-hat / Bottom-hat</span><span class="chip">Thinning / Thickening</span></div>
+    <div class="io"><div><b>بياخد:</b> الـ edge maps اللي العضو 1 حفظها في <code>outputs/part1/edges/</code>.</div><div><b>بيسلّم:</b> ملف <code>part2_morphology.py</code> وفولدرات <code>masks/</code> و<code>defects/</code> و<code>skeletons/</code> في <code>outputs/part2/</code>.</div></div>
+    <p><b>ملفك:</b> <code>parts/part2_morphology.py</code>. بتقرا edges من <code>outputs/part1/edges/</code> (لحد ما العضو 1 يخلّص جرّب <code>cv2.Canny</code> بنفسك) وبتحفظ في <code>outputs/part2/</code>.</p>
+    <div class="note ok">كل عمليات الـ Morphology بدوال جاهزة من OpenCV وscikit-image. مفيش كتابة من الصفر.</div>
+
+    <ol class="steps">
+      <li><span class="t">الـ Structuring Element والعمليات الأساسية</span> جرّب الأشكال والأحجام على صورة binary بسيطة (فيها نقط صغيرة وفجوات):
+<div class="codebox"><span class="lbl">morphology.py</span><button>نسخ</button><pre><code>import cv2, numpy as np
+from skimage.morphology import thin
+
+def se(shape=cv2.MORPH_ELLIPSE, size=5):          # RECT / ELLIPSE / CROSS
+    return cv2.getStructuringElement(shape, (size, size))
+
+# Dilation  : بيكبّر الشكل ويقفل الفجوات الصغيرة
+# Erosion   : بيصغّر الشكل ويشيل النقط الصغيرة
+# Opening   = Erosion ثم Dilation  (يشيل الـ noise الصغير)
+# Closing   = Dilation ثم Erosion  (يقفل الفجوات)
+def basic_ops(binary, k=5):                       # binary: صورة 0/255
+    dil = cv2.dilate(binary, se(size=k))
+    ero = cv2.erode(binary, se(size=k))
+    opn = cv2.morphologyEx(binary, cv2.MORPH_OPEN,  se(size=k))
+    cls = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, se(size=k))
+    return dil, ero, opn, cls</code></pre></div>
+        اعمل شكل: الصورة الأصلية، وDilation، وErosion، وOpening، وClosing جنب بعض، واكتب سطر تحت كل واحد عن اللي لاحظته.</li>
+      <li><span class="t"><code>clean_mask(edges)</code> (الدالة الرئيسية في ملفك)</span> بتحوّل خريطة الحدود لـ mask كاملة للقطعة:
+<div class="codebox"><span class="lbl">morphology.py</span><button>نسخ</button><pre><code>def clean_mask(edges, close_size=7, open_size=5):
+    k_close = se(cv2.MORPH_ELLIPSE, close_size)
+    k_open  = se(cv2.MORPH_ELLIPSE, open_size)
+    closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, k_close)   # يقفل الفجوات في الحدود
+    cnts, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    mask = np.zeros_like(edges)
+    if cnts:
+        big = max(cnts, key=cv2.contourArea)                     # أكبر جسم = القطعة
+        cv2.drawContours(mask, [big], -1, 255, thickness=cv2.FILLED)
+    return cv2.morphologyEx(mask, cv2.MORPH_OPEN, k_open)</code></pre></div>
+        <small>الصامولة فيها فتحة في النص. لو عايز الفتحة تظهر في الـ mask استخدم <code>cv2.RETR_CCOMP</code> وارسم الـ holes بالأسود.</small></li>
+      <li><span class="t">Top-hat وBottom-hat لاكتشاف العيوب</span>
+        <ul class="tight">
+          <li><b>Top-hat</b> = الصورة − Opening: بيطلّع التفاصيل الفاتحة الصغيرة.</li>
+          <li><b>Bottom-hat (Black-hat)</b> = Closing − الصورة: بيطلّع التفاصيل الغامقة الصغيرة (خدوش وبقع).</li>
+        </ul>
+<div class="codebox"><span class="lbl">morphology.py</span><button>نسخ</button><pre><code>def find_defects(gray, mask, k=15, min_area=20):
+    ker = se(cv2.MORPH_ELLIPSE, k)
+    white = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, ker)
+    black = cv2.morphologyEx(gray, cv2.MORPH_BLACKHAT, ker)
+    resp = cv2.max(white, black)
+    inner = cv2.erode(mask, se(cv2.MORPH_ELLIPSE, 9))
+    resp = cv2.bitwise_and(resp, resp, mask=inner)       # نتجاهل حافة القطعة نفسها
+    _, d = cv2.threshold(resp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    d = cv2.morphologyEx(d, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(d)
+    out = np.zeros_like(d)
+    for i in range(1, n):                                # نشيل البقع الصغيرة جداً
+        if stats[i, cv2.CC_STAT_AREA] &gt;= min_area:
+            out[lab == i] = 255
+    return out</code></pre></div>
+        جرّب أحجام الـ kernel (9 / 15 / 25) على صور <code>scratch</code> و<code>color</code>، واكتب أنهي حجم أحسن (لازم يكون أكبر من عرض العيب).</li>
+      <li><span class="t">Hit-or-Miss</span> بتدوّر على pattern معين. الـ kernel فيه <code>1</code> (لازم يكون foreground) و<code>-1</code> (لازم يكون background) و<code>0</code> (مش مهم):
+<div class="codebox"><span class="lbl">morphology.py</span><button>نسخ</button><pre><code>CORNER = np.array([[ 0,  1,  0],
+                   [-1,  1,  1],
+                   [-1, -1,  0]], np.int8)               # pattern لزاوية
+
+def find_corners(mask):
+    return cv2.morphologyEx(mask, cv2.MORPH_HITMISS, CORNER)   # بكسلات فيها الـ pattern ده</code></pre></div>
+        طبّقه على الـ mask أو الـ skeleton وارسم النقط اللي لقاها. ممكن تعمل 4 kernels (بتدوير الـ pattern) لكل الزوايا.</li>
+      <li><span class="t">Thinning وThickening</span>
+<div class="codebox"><span class="lbl">morphology.py</span><button>نسخ</button><pre><code>def skeleton(mask):                                       # Thinning
+    return (thin(mask &gt; 0) * 255).astype(np.uint8)
+
+def thicken(mask, n=3):                                   # Thickening = Thinning للـ complement
+    return (np.logical_not(thin(np.logical_not(mask &gt; 0), max_num_iter=n)) * 255).astype(np.uint8)</code></pre></div>
+        <b>تاسك السكشن:</b> قارن Thickening بـ Dilation على نفس الصورة (<code>n</code> بتتحكم في عدد التكرارات). Dilation بيكبّر الشكل بالـ structuring element، أما Thickening بيضيف طبقات حوالين الشكل بشكل بيحافظ على الـ topology.</li>
+      <li><span class="t">اجمع كل ده في <code>process()</code> و<code>main()</code> في آخر ملفك</span> (دوال التجربة اللي فوق زي <code>basic_ops</code> و<code>find_corners</code> بتفضل في الملف، وتناديها من نوتبوك لما تعمل أشكال التقرير):
+<div class="codebox"><span class="lbl">parts/part2_morphology.py (آخر الملف)</span><button>نسخ</button><pre><code>from pathlib import Path
+DATA = Path("data/metal_nut")
+IN = Path("outputs/part1/edges")
+OUT = Path("outputs/part2")
+
+def process(gray, edges):
+    """صورة واحدة. (الويب هيستدعيها)"""
+    mask = clean_mask(edges)
+    return mask, find_defects(gray, mask), skeleton(mask)
+
+def main():
+    for ep in sorted(IN.rglob("*.png")):
+        rel = ep.relative_to(IN)
+        edges = cv2.imread(str(ep), cv2.IMREAD_GRAYSCALE)
+        gray = cv2.imread(str(DATA / rel), cv2.IMREAD_GRAYSCALE)
+        for name, img in zip(("masks", "defects", "skeletons"), process(gray, edges)):
+            dst = OUT / name / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(dst), img)
+    print("part2 done")
+
+if __name__ == "__main__":
+    main()</code></pre></div>
+        شغّله: <code>python -m parts.part2_morphology</code>. العضو 3 والعضو 4 هيقروا <code>outputs/part2/masks/</code>.</li>
+      <li><span class="t">اختبارات بسيطة</span> (1) <code>clean_mask</code> على 10 صور بترجّع mask واحدة (مكوّن واحد كبير). (2) <code>find_defects</code> على صورة سليمة بترجّع مساحة صغيرة جداً، وعلى صورة <code>scratch</code> بترجّع مساحة أكبر. (3) الـ skeleton أرفع من الـ mask الأصلي.</li>
+    </ol>
+    <div class="dod"><h4>✅ يعتبر خلّص لما:</h4><ul>
+      <li><code>clean_mask</code> بتطلّع mask واحدة نضيفة للصامولة على 90% من الصور.</li>
+      <li>فيه شكل للعمليات الأساسية، وشكل لـ Top/Bottom-hat على صور عيوب، ومقارنة Thickening vs Dilation.</li>
+      <li><code>python -m parts.part2_morphology</code> بيحفظ <code>masks/</code> و<code>defects/</code> و<code>skeletons/</code> في <code>outputs/part2/</code>.</li>
+    </ul></div>
+  </article>
+
+<!-- ================= MEMBER 3 ================= -->
+  <article class="member m3" id="m3">
+    <div class="mhead"><div class="badge">3</div>
+      <div><h3>العضو 3: <span class="who-name" contenteditable="true" data-k="n3">اكتب الاسم</span></h3>
+      <div class="role">SURF + المقارنة بالمرجع + تمثيل الشكل (N-gon)</div></div></div>
+    <div class="chips"><span class="chip">SURF</span><span class="chip">Homography / RANSAC</span><span class="chip">Vertices · Edges · Faces</span><span class="chip">N-gon + Transformations</span></div>
+    <div class="io"><div><b>بياخد:</b> صورة الاختبار + صورة المرجع، و<code>mask</code> من العضو 2.</div><div><b>بيسلّم:</b> <code>align_to_reference</code> و<code>compare</code> و<code>build_tables</code> و<code>fit_ngon</code>، وقرار "سليمة/معيوبة".</div></div>
+    <p><b>ملفك:</b> <code>parts/part3_features_shape.py</code> (SURF + المقارنة + الأشكال في ملف واحد). بتقرا الـ masks من <code>outputs/part2/masks/</code> والصور من <code>data/</code> وبتحفظ في <code>outputs/part3/</code>.</p>
+
+    <div class="note warn"><strong>⚠️ SURF فيه مشكلة تثبيت. جرّبها في أول يوم.</strong> الخوارزمية patented فمش موجودة في <code>pip install opencv-python</code>، ولا حتى في <code>opencv-contrib-python</code> (أكدت ده من منتدى OpenCV). الدالة <code>cv2.xfeatures2d.SURF_create</code> هتديك <code>AttributeError</code>. لتشغيلها لازم تبني OpenCV من الـ source مع <code>opencv_contrib</code> وتفعّل <code>OPENCV_ENABLE_NONFREE=ON</code>. وده بياخد وقت ومحتاج إعداد.<br>
+    <b>الحل العملي:</b> اكتب الكود بحيث يجرّب SURF الأول، ولو مش متاح يرجع على SIFT تلقائياً (نفس الـ API تقريباً)، واسأل المهندسة لو SIFT مقبول بديل. اكتب في التقرير بصراحة اللي حصل.</div>
+
+    <ol class="steps">
+      <li><span class="t">جهّز الـ detector بالـ fallback</span>
+<div class="codebox"><span class="lbl">features.py</span><button>نسخ</button><pre><code>import cv2, numpy as np
+
+def make_detector(hessian=400):
+    try:
+        det = cv2.xfeatures2d.SURF_create(hessianThreshold=hessian)
+        return det, "SURF"
+    except (AttributeError, cv2.error):
+        return cv2.SIFT_create(), "SIFT"      # fallback لو SURF مش متاح</code></pre></div></li>
+      <li><span class="t">استخراج keypoints وdescriptors</span> <code>kp, des = det.detectAndCompute(gray, None)</code>. اعرض عدد النقط واعمل <code>cv2.drawKeypoints</code>. جرّب <code>hessianThreshold</code> مختلف (200 / 400 / 800) وشوف تأثيره على العدد.</li>
+      <li><span class="t">المطابقة بـ Lowe ratio test</span>
+<div class="codebox"><span class="lbl">features.py</span><button>نسخ</button><pre><code>def match(des1, des2, ratio=0.75):
+    bf = cv2.BFMatcher(cv2.NORM_L2)
+    pairs = bf.knnMatch(des1, des2, k=2)
+    return [m for m, n in (p for p in pairs if len(p) == 2) if m.distance &lt; ratio * n.distance]</code></pre></div></li>
+      <li><span class="t"><code>align_to_reference</code>: Homography بـ RANSAC</span>
+<div class="codebox"><span class="lbl">features.py</span><button>نسخ</button><pre><code>MIN_INLIERS = 10
+
+def align_to_reference(gray, ref_gray):
+    det, _ = make_detector()
+    k1, d1 = det.detectAndCompute(gray, None)
+    k2, d2 = det.detectAndCompute(ref_gray, None)
+    if d1 is None or d2 is None:
+        return gray, None, 0, None
+    good = match(d1, d2)
+    if len(good) &lt; 4:
+        return gray, None, 0, None
+    src = np.float32([k1[m.queryIdx].pt for m in good]).reshape(-1, 1, 2)
+    dst = np.float32([k2[m.trainIdx].pt for m in good]).reshape(-1, 1, 2)
+    H, inl = cv2.findHomography(src, dst, cv2.RANSAC, 5.0)
+    n_inl = int(inl.sum()) if inl is not None else 0
+    aligned = cv2.warpPerspective(gray, H, ref_gray.shape[::-1]) if H is not None else gray
+    vis = cv2.drawMatches(gray, k1, ref_gray, k2, good, None,
+                          matchesMask=inl.ravel().tolist() if inl is not None else None)
+    return aligned, H, n_inl, vis</code></pre></div>
+        لو <code>n_inliers &lt; MIN_INLIERS</code> يبقى المطابقة فشلت (والـ verdict = <code>match_failed</code>). ده متوقع مع عيب <code>flip</code> (الصامولة مقلوبة ومرايتها مش بتتطابق)، وده سلوك مقبول ومفيد.</li>
+      <li><span class="t"><code>compare</code>: الفرق مع المرجع</span> بعد الـ alignment: طبّق <code>cv2.GaussianBlur</code> على الاتنين، وطبّع الإضاءة (اطرح المتوسط واقسم على الانحراف المعياري)، ثم <code>absdiff</code> وعتبة Otsu وopening بسيط. <code>diff_ratio</code> = عدد البكسلات المختلفة ÷ عدد بكسلات المرجع.</li>
+      <li><span class="t">ضبط الـ threshold بالداتا</span> ملف <code>tune_threshold.py</code>: شغّل <code>diff_ratio</code> على <code>train_good/</code> و<code>test/good</code> وعلى كل أنواع العيوب. ارسم histogram للفئتين واختار threshold بيفصل بينهم. احسب <b>Accuracy</b> وconfusion matrix للقرار النهائي (<code>good</code> / <code>defect</code>).</li>
+      <li><span class="t">تمثيل الشكل (Sec 4): Vertices · Edges · Faces</span>
+<div class="codebox"><span class="lbl">shape.py</span><button>نسخ</button><pre><code>def contour_to_polygon(contour, eps_ratio=0.01):
+    eps = eps_ratio * cv2.arcLength(contour, True)
+    return cv2.approxPolyDP(contour, eps, True).reshape(-1, 2)   # (n, 2)
+
+def build_tables(poly):
+    n = len(poly)
+    vertices = [{"name": f"p{i+1}", "x": float(x), "y": float(y), "z": 0.0}
+                for i, (x, y) in enumerate(poly)]
+    edges = [{"name": f"e{i+1}", "start": f"p{i+1}", "end": f"p{(i+1) % n + 1}"}
+             for i in range(n)]
+    faces = [{"name": "f1", "edges": [e["name"] for e in edges]}]
+    return {"vertices": vertices, "edges": edges, "faces": faces}</code></pre></div></li>
+      <li><span class="t">N-gon والـ Transformations (معادلات Sec 4)</span>
+<div class="codebox"><span class="lbl">shape.py</span><button>نسخ</button><pre><code>def ngon(n, R, center=(0, 0), rot=0.0):
+    th = 2 * np.pi * np.arange(n) / n + rot          # θ_i = i·2π/n  (+ Δθ للدوران)
+    return np.c_[center[0] + R * np.cos(th), center[1] + R * np.sin(th)]
+
+def transform(pts, tx=0, ty=0, scale=1.0, dtheta=0.0):
+    c, s = np.cos(dtheta), np.sin(dtheta)
+    rotated = (pts * scale) @ np.array([[c, s], [-s, c]])
+    return rotated + [tx, ty]</code></pre></div>
+        <b>اختبار الوحدة من السلايد:</b> <code>ngon(6, 10)</code> ثم translate بـ (3, 2) لازم يدي بالظبط: (13, 2) · (8, 10.66) · (−2, 10.66) · (−7, 2) · (−2, −6.66) · (8, −6.66).</li>
+      <li><span class="t"><code>fit_ngon</code>: الصامولة = Hexagon</span> خد مركز القطعة من <code>cv2.moments</code> ونصف القطر من <code>cv2.minEnclosingCircle</code>، وولّد <code>ngon(6, R, center)</code>، ودوّره بزاوية تقلل متوسط المسافة بين الـ polygon المكتشف والمثالي. الناتج <code>ngon_error</code> (الأقل = أقرب للسداسي المثالي)، وكمان بيتحول لمؤشر لتشوّه الشكل.</li>
+<li><span class="t">اجمع كل ده في <code>compare</code> و<code>process()</code> و<code>main()</code> في آخر ملفك</span>
+<div class="codebox"><span class="lbl">parts/part3_features_shape.py (آخر الملف)</span><button>نسخ</button><pre><code>import csv, json
+from pathlib import Path
+
+DATA = Path("data/metal_nut")
+IN = Path("outputs/part2/masks")
+OUT = Path("outputs/part3")
+REF = cv2.imread(str(DATA / "reference.png"), cv2.IMREAD_GRAYSCALE)
+
+def compare(aligned, ref):
+    a = cv2.GaussianBlur(aligned, (5, 5), 1.4).astype(np.float32)
+    r = cv2.GaussianBlur(ref, (5, 5), 1.4).astype(np.float32)
+    a = (a - a.mean()) / (a.std() + 1e-6)             # تطبيع الإضاءة
+    r = (r - r.mean()) / (r.std() + 1e-6)
+    diff = np.clip(np.abs(a - r) * 60, 0, 255).astype(np.uint8)
+    _, d = cv2.threshold(diff, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    d = cv2.morphologyEx(d, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    return float((d &gt; 0).mean()), d
+
+def largest_contour(mask):
+    cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    return max(cnts, key=cv2.contourArea) if cnts else None
+
+def process(gray, mask, ref=None, t_diff=0.02):
+    """صورة واحدة. (الويب هيستدعيها)"""
+    ref = REF if ref is None else ref
+    aligned, H, n_inl, vis = align_to_reference(gray, ref)
+    diff_ratio, diff = compare(aligned, ref)
+    cnt = largest_contour(mask)
+    shape = build_tables(contour_to_polygon(cnt)) if cnt is not None else None
+    if n_inl &lt; MIN_INLIERS:
+        verdict = "match_failed"
+    else:
+        verdict = "defect" if diff_ratio &gt; t_diff else "good"
+    return {"aligned": aligned, "matches": vis, "diff": diff, "n_inliers": n_inl,
+            "diff_ratio": diff_ratio, "shape": shape, "verdict": verdict}
+
+def main():
+    rows = []
+    for mp in sorted(IN.rglob("*.png")):
+        rel = mp.relative_to(IN)
+        gray = cv2.imread(str(DATA / rel), cv2.IMREAD_GRAYSCALE)
+        mask = cv2.imread(str(mp), cv2.IMREAD_GRAYSCALE)
+        r = process(gray, mask)
+        dst = OUT / "diff" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(dst), r["diff"])
+        rows.append([str(rel), r["verdict"], r["n_inliers"], round(r["diff_ratio"], 4)])
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "results.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["image", "verdict", "n_inliers", "diff_ratio"]] + rows)
+    print("part3 done:", len(rows))
+
+if __name__ == "__main__":
+    main()</code></pre></div>
+        شغّله: <code>python -m parts.part3_features_shape</code>. الـ <code>results.csv</code> هو اللي بتضبط عليه الـ threshold وتحسب الـ Accuracy.</li>
+        </ol>
+    <div class="dod"><h4>✅ يعتبر خلّص لما:</h4><ul>
+      <li>اختبار الـ N-gon (n=6, R=10, translate 3,2) بينجح.</li>
+      <li>الـ alignment بيشتغل على 80% على الأقل من صور <code>test/good</code> (n_inliers ≥ 10).</li>
+      <li><code>python -m parts.part3_features_shape</code> بيحفظ <code>results.csv</code> و<code>diff/</code> في <code>outputs/part3/</code>.</li>
+      <li>فيه Accuracy وconfusion matrix للقرار، وشكل للـ matches.</li>
+    </ul></div>
+  </article>
+
+<!-- ================= MEMBER 4 ================= -->
+  <article class="member m4" id="m4">
+    <div class="mhead"><div class="badge">4</div>
+      <div><h3>العضو 4: <span class="who-name" contenteditable="true" data-k="n4">اكتب الاسم</span></h3>
+      <div class="role">الـ 3D (Open3D) + إضاءة Phong بالأنواع التلاتة</div></div></div>
+    <div class="chips"><span class="chip">Point Cloud</span><span class="chip">3D Mesh</span><span class="chip">Phong</span><span class="chip">Point / Spot / Directional light</span></div>
+    <div class="io"><div><b>بياخد:</b> <code>mask</code> القطعة من العضو 2.</div><div><b>بيسلّم:</b> <code>build_mesh</code> و<code>phong</code> وملف mesh للويب.</div></div>
+    <p><b>ملفك:</b> <code>parts/part4_3d_lighting.py</code> (الـ 3D والإضاءة في ملف واحد). بتقرا الـ masks من <code>outputs/part2/masks/</code> وبتحفظ في <code>outputs/part4/</code>.</p>
+
+    <ol class="steps">
+      <li><span class="t">من الـ mask لـ Point Cloud</span> الارتفاع = <code>cv2.distanceTransform</code> (المسافة من الحافة)، فيطلع شكل مقبّب. اعمل سطح علوي وسفلي (z و −z).
+<div class="codebox"><span class="lbl">lighting3d.py</span><button>نسخ</button><pre><code>import numpy as np, cv2, open3d as o3d
+
+def mask_to_points(mask, height=0.25, step=3):
+    dist = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+    h = dist / (dist.max() + 1e-9)
+    ys, xs = np.nonzero(mask[::step, ::step])
+    ys, xs = ys * step, xs * step
+    H, W = mask.shape
+    x = (xs - W / 2) / (W / 2)
+    y = -(ys - H / 2) / (H / 2)
+    z = h[ys, xs] * height
+    top = np.c_[x, y, z]
+    bottom = np.c_[x, y, -z]
+    return np.vstack([top, bottom])</code></pre></div></li>
+      <li><span class="t">Point Cloud ← Mesh بـ Open3D</span>
+<div class="codebox"><span class="lbl">lighting3d.py</span><button>نسخ</button><pre><code>def build_mesh(mask, depth=8):
+    pts = mask_to_points(mask)
+    pcd = o3d.geometry.PointCloud()
+    pcd.points = o3d.utility.Vector3dVector(pts)
+    pcd.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=0.1, max_nn=30))
+    pcd.orient_normals_consistent_tangent_plane(30)
+    mesh, dens = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pcd, depth=depth)
+    mesh.remove_vertices_by_mask(np.asarray(dens) &lt; np.quantile(dens, 0.02))
+    mesh.compute_vertex_normals()
+    return {"vertices": np.asarray(mesh.vertices),
+            "faces": np.asarray(mesh.triangles),
+            "normals": np.asarray(mesh.vertex_normals)}</code></pre></div>
+        لو Poisson طلّع شكل "منفوخ" أو مش واضح، جرّب <code>create_from_point_cloud_ball_pivoting</code>. وجهّز كمان نموذج جاهز (<code>o3d.data.BunnyMesh()</code>) كـ fallback للعرض.</li>
+      <li><span class="t">Phong: استخدم كود نوتبوك Sec 6 كما هو</span>
+        <code>I = I_E + K_A·I_AL + K_D·(N·L)·I_L + K_S·(V·R)ⁿ·I_L</code> حيث <code>R = 2(N·L)N − L</code>. خد دالة <code>phong_point</code> من النوتبوك الجاهز (مفيش كتابة جديدة)، وشغّل مثال المثلث: لازم تطلع <code>[0.6122, 0.9422, 0.9422]</code>. <b>ده أول اختبار وحدة</b>. والإضافة الوحيدة المطلوبة منك هي الأنواع التلاتة تحت، والكود جاهز.</li>
+      <li><span class="t">الأنواع التلاتة للإضاءة (الكود تحت جاهز، انسخه واختبره)</span> الفرق كله في حساب متجه الضوء <code>L</code> ومعاملين (<code>att</code> و<code>spot</code>) بيتضربوا في الـ diffuse والـ specular:
+        <table>
+          <tr><th>النوع</th><th>متجه الضوء L</th><th>att (تلاشي بالمسافة)</th><th>spot (المخروط)</th></tr>
+          <tr><td><b>Directional</b></td><td><code>L = −normalize(dir)</code> (ثابت لكل النقط)</td><td>1</td><td>1</td></tr>
+          <tr><td><b>Point</b></td><td><code>L = normalize(Lpos − P)</code></td><td><code>1 / (kc + kl·d + kq·d²)</code></td><td>1</td></tr>
+          <tr><td><b>Spot</b></td><td>زي Point</td><td>زي Point</td><td><code>(−L·D)^exp</code> لو الزاوية ≤ cutoff، وإلا 0</td></tr>
+        </table>
+<div class="codebox"><span class="lbl">lighting3d.py</span><button>نسخ</button><pre><code>def _unit(v):
+    v = np.asarray(v, float)
+    return v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12)
+
+def light_terms(P, light):
+    """يرجّع L (N,3) و att (N,1) و spot (N,1) حسب نوع الضوء."""
+    n = len(P)
+    if light["type"] == "directional":
+        L = np.tile(-_unit(light["direction"]), (n, 1))
+        return L, np.ones((n, 1)), np.ones((n, 1))
+    d = np.asarray(light["position"], float) - P
+    dist = np.linalg.norm(d, axis=1, keepdims=True)
+    L = d / (dist + 1e-12)
+    kc, kl, kq = light.get("atten", (1.0, 0.0, 0.0))
+    att = 1.0 / (kc + kl * dist + kq * dist**2)
+    spot = np.ones((n, 1))
+    if light["type"] == "spot":
+        D = _unit(light["direction"])
+        cos_ang = (-L) @ D.reshape(3, 1)
+        inside = cos_ang &gt;= np.cos(np.radians(light["cutoff_deg"]))
+        spot = np.where(inside, np.clip(cos_ang, 0, 1) ** light.get("exponent", 10), 0.0)
+    return L, att, spot
+
+def phong(P, N, cam_pos, light, mat):
+    """mat: dict(ka, kd, ks, n, color, I_E, I_A). الـ light فيه 'color'."""
+    N = _unit(N)
+    L, att, spot = light_terms(P, light)
+    V = _unit(np.asarray(cam_pos, float) - P)
+    NL = np.clip((N * L).sum(1, keepdims=True), 0, None)
+    R = 2 * NL * N - L
+    VR = np.clip((V * R).sum(1, keepdims=True), 0, None)
+    IL = np.asarray(light["color"], float)
+    C = np.asarray(mat["color"], float)
+    I = (np.asarray(mat.get("I_E", 0.0))
+         + mat["ka"] * np.asarray(mat["I_A"]) * C                 # ambient
+         + att * spot * (mat["kd"] * NL * IL * C                  # diffuse
+                         + mat["ks"] * VR ** mat["n"] * IL))      # specular
+    return np.clip(I, 0, 1)</code></pre></div>
+        <small>لما <code>color = (1,1,1)</code> المعادلة بترجع زي ما هي في المحاضرة. ضرب لون الجسم <code>C</code> في الـ ambient والـ diffuse إضافة عشان القطعة يبقى ليها لون.</small></li>
+      <li><span class="t">اختبارات الصحة</span> في <code>tests/test_phong.py</code>:
+        <ul class="tight">
+          <li>مثال المثلث من النوتبوك = <code>[0.6122, 0.9422, 0.9422]</code>.</li>
+          <li>Directional: لو غيرت موقع النقطة، <code>L</code> يفضل ثابت.</li>
+          <li>Point: كل ما تبعد، الـ <code>att</code> يقل.</li>
+          <li>Spot: نقطة برا المخروط = صفر diffuse وspecular، ونقطة جواه = قيمة موجبة.</li>
+        </ul></li>
+      <li><span class="t">أشكال التقرير</span> (<code>report_renders.py</code> بـ PyVista، على جهازك مش على السيرفر): كور واحدة بتلات أنواع ضوء، وAmbient + Diffuse + Specular = Result، وتأثير <code>n</code> (1 / 10 / 50 / 128)، وتأثير موقع الكاميرا على الـ specular. استخدم نفس هيكل النوتبوك (<code>pl.remove_all_lights()</code> قبل ما تضيف ضوءك).</li>
+      <li><span class="t">اجمع كل ده في <code>process</code> و<code>relight</code> و<code>main</code> في آخر ملفك</span>
+<div class="codebox"><span class="lbl">parts/part4_3d_lighting.py (آخر الملف)</span><button>نسخ</button><pre><code>from pathlib import Path
+IN = Path("outputs/part2/masks")
+OUT = Path("outputs/part4/meshes")
+
+def process(mask):
+    """mask واحدة ← mesh. (الويب هيستدعيها)"""
+    return build_mesh(mask)
+
+def relight(mesh, light, camera, mat=None):
+    """الويب بيستدعيها كل ما المستخدم يحرّك الضوء. بترجّع لون لكل vertex."""
+    mat = mat or {"ka": 0.2, "kd": 0.7, "ks": 0.5, "n": 32,
+                  "color": (0.8, 0.8, 0.9), "I_A": (1, 1, 1), "I_E": 0}
+    return phong(mesh["vertices"], mesh["normals"], camera, light, mat)
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for mp in sorted(IN.rglob("*.png")):
+        mesh = process(cv2.imread(str(mp), cv2.IMREAD_GRAYSCALE))
+        m = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(mesh["vertices"]),
+                                      o3d.utility.Vector3iVector(mesh["faces"]))
+        o3d.io.write_triangle_mesh(str(OUT / f"{mp.parent.name}_{mp.stem}.ply"), m)
+    print("part4 done")
+
+if __name__ == "__main__":
+    main()</code></pre></div>
+        شغّله: <code>python -m parts.part4_3d_lighting</code>. تأكد إن زمن <code>relight</code> أقل من حوالي 100 ms لـ 20 ألف vertex (هي numpy مجمّعة). <code>light</code> فيه <code>type</code> و<code>color</code> وموقع/اتجاه الضوء.</li>
+    </ol>
+    <div class="dod"><h4>✅ يعتبر خلّص لما:</h4><ul>
+      <li>مثال المثلث بينجح (assert) والأنواع التلاتة ليها اختبارات.</li>
+      <li><code>process(mask)</code> بتطلّع mesh من أي mask من العضو 2 من غير crash.</li>
+      <li>فيه 4 أشكال للتقرير على الأقل.</li>
+    </ul></div>
+  </article>
+
+<!-- ================= MEMBER 5 ================= -->
+  <article class="member m5" id="m5">
+    <div class="mhead"><div class="badge">5</div>
+      <div><h3>العضو 5: <span class="who-name" contenteditable="true" data-k="n5">اكتب الاسم</span></h3>
+      <div class="role">الويب (Backend + Frontend) + التجميع + التقرير النهائي</div></div></div>
+    <div class="chips"><span class="chip">Flask / FastAPI</span><span class="chip">HTML + JS</span><span class="chip">three.js</span><span class="chip">Integration</span></div>
+    <div class="io"><div><b>بياخد:</b> دالة <code>process</code> من ملف كل عضو (أو بيانات وهمية في الأول).</div><div><b>بيسلّم:</b> موقع شغّال + <code>pipeline.py</code> + README + الـ demo.</div></div>
+    <p><b>الملفات:</b> <code>pipeline.py</code> · <code>web/app.py</code> · <code>web/templates/index.html</code> · <code>web/static/*</code> · <code>README.md</code> · <code>requirements.txt</code></p>
+
+    <ol class="steps">
+      <li><span class="t">الـ repo والـ environment (في أول يوم)</span> اعمل GitHub repo خاص، وكل عضو له branch (<code>part1</code> ... إلخ) وملفه الخاص عشان مفيش conflicts. اكتب <code>requirements.txt</code>:
+<div class="codebox"><span class="lbl">requirements.txt</span><button>نسخ</button><pre><code>numpy
+opencv-contrib-python
+scikit-image
+matplotlib
+open3d
+pyvista
+flask
+pytest</code></pre></div>
+        <small>تأكد إن إصدار Python عند الفريق كله مدعوم من <code>open3d</code>، لأن المكتبة ساعات ما بتكونش جاهزة لأحدث إصدار Python.</small></li>
+      <li><span class="t">هيكل المشروع الفاضي</span> اعمل فولدر <code>parts/</code> فيه <code>__init__.py</code> فاضي وأربع ملفات فاضية بأسماء الأجزاء (<code>part1_filters.py</code> ... <code>part4_3d_lighting.py</code>)، وفولدر <code>outputs/</code>، وحط <code>outputs/</code> و<code>raw/</code> في <code>.gitignore</code>. سلّمه للفريق وكل عضو يملّى ملفه لوحده.</li>
+      <li><span class="t"><code>pipeline.py</code> بـ mock الأول</span> اكتب <code>run()</code> بترجّع نفس شكل الناتج في قسم 4 ببيانات وهمية (صور رمادية، mesh مكعب). كده تقدر تبني الويب كله من غير ما تستنى حد.</li>
+      <li><span class="t">الـ API (Flask)</span>
+<div class="codebox"><span class="lbl">web/app.py</span><button>نسخ</button><pre><code>from flask import Flask, request, jsonify, render_template
+import base64, cv2, numpy as np, uuid
+from pipeline import run, relight_mesh
+
+app = Flask(__name__)
+JOBS = {}                                  # job_id -&gt; mesh (في الذاكرة)
+
+def to_b64(img):
+    ok, buf = cv2.imencode(".png", img)
+    return "data:image/png;base64," + base64.b64encode(buf).decode()
+
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+@app.post("/api/inspect")
+def inspect():
+    f = request.files["image"]
+    img = cv2.imdecode(np.frombuffer(f.read(), np.uint8), cv2.IMREAD_COLOR)
+    params = request.form.to_dict()
+    res = run(img, params)
+    job = uuid.uuid4().hex
+    JOBS[job] = res["mesh"]
+    return jsonify({
+        "job": job,
+        "stages": {k: to_b64(v) for k, v in res["stages"].items()},
+        "verdict": res["verdict"], "diff_ratio": res["diff_ratio"],
+        "n_inliers": res["n_inliers"], "shape": res["shape"],
+        "mesh": {"vertices": res["mesh"]["vertices"].tolist(),
+                 "faces": res["mesh"]["faces"].tolist()},
+    })
+
+@app.post("/api/relight")
+def relight():
+    body = request.get_json()
+    colors = relight_mesh(JOBS[body["job"]], body["light"], body["camera"])
+    return jsonify({"colors": colors.tolist()})
+
+if __name__ == "__main__":
+    app.run(debug=True)</code></pre></div></li>
+      <li><span class="t">واجهة المستخدم (صفحة واحدة)</span> الأقسام:
+        <ul class="tight">
+          <li><b>رفع الصورة</b> (drag &amp; drop) + زرار "جرّب صورة جاهزة" بيختار من <code>data/metal_nut/test</code>.</li>
+          <li><b>Stepper للمراحل:</b> Original ← Gaussian ← Canny ← Mask ← SURF matches ← Defect map ← Skeleton، كل مرحلة كارت صورة بعنوان وشرح سطر واحد.</li>
+          <li><b>Sliders:</b> حجم الـ kernel وsigma، والـ Canny thresholds، وحجم الـ structuring element، وحد الـ Hessian. تعديلها بيرجّع طلب <code>/api/inspect</code> من جديد.</li>
+          <li><b>النتيجة:</b> badge كبير (✅ سليمة / ❌ معيوبة / ⚠️ فشل المطابقة) + <code>diff_ratio</code> + <code>n_inliers</code>.</li>
+          <li><b>جداول الشكل:</b> Vertices / Edges / Faces كجداول HTML.</li>
+          <li><b>عارض 3D:</b> three.js يعرض الـ mesh مع OrbitControls للتدوير.</li>
+        </ul></li>
+      <li><span class="t">لوحة التحكم في الإضاءة</span> اختيار النوع (Point / Spot / Directional)، وsliders لموقع/اتجاه الضوء، وlight color، وcutoff وexponent للـ Spot، وka/kd/ks/n. عند أي تغيير: ابعت <code>POST /api/relight</code> (مع موقع الكاميرا الحالي من three.js)، وطبّق الألوان اللي رجعت على الـ <code>geometry.attributes.color</code> بـ <code>MeshBasicMaterial({vertexColors:true})</code>. كده الحساب كله بمعادلات العضو 4 مش بإضاءة three.js الجاهزة.</li>
+      <li><span class="t">تجميع حقيقي</span> أول ما كل عضو يسلّم، بدّل الـ mock في <code>pipeline.run</code> بالاستدعاءات الحقيقية بالترتيب (قسم 6)، واعمل script <code>run_all.py</code> يشغّل الـ pipeline على 20 صورة ويحفظ النتايج.</li>
+      <li><span class="t">README والـ demo</span> README فيه: الفكرة، التنصيب، تحميل الداتا (خطوات قسم 3)، أوامر التشغيل، وشكل الـ pipeline. وسجّل فيديو demo 2 دقيقة (صورة سليمة ← صورة معيوبة ← تحريك الضوء).</li>
+      <li><span class="t">التقرير النهائي والـ slides</span> ادمج أقسام كل عضو (كل واحد يسلّم فقرتين وأشكاله). رتّبهم حسب الـ pipeline.</li>
+    </ol>
+    <div class="dod"><h4>✅ يعتبر خلّص لما:</h4><ul>
+      <li>الموقع بيشتغل بالأمر <code>python web/app.py</code> من جهاز نضيف بعد <code>pip install -r requirements.txt</code>.</li>
+      <li>رفع صورة بيعرض كل المراحل والـ 3D في أقل من 10 ثواني تقريباً.</li>
+      <li>تغيير نوع الضوء وموقعه بيحدّث الـ 3D مباشرة.</li>
+    </ul></div>
+  </article>
+</section>
+
+<!-- ================= INTEGRATION ================= -->
+<section id="integration">
+  <h2>6. التجميع والجدول الزمني</h2>
+  <p class="sub">العضو 5 هو الوحيد اللي بيستدعي ملفات الباقي (دالة <code>process</code> من كل ملف)، وتقسيم الوقت.</p>
+
+  <div class="codebox"><span class="lbl">pipeline.py (العضو 5)</span><button>نسخ</button><pre><code>import cv2
+from parts import part1_filters, part2_morphology, part3_features_shape, part4_3d_lighting
+
+REF = cv2.imread("data/metal_nut/reference.png", cv2.IMREAD_GRAYSCALE)
+relight_mesh = part4_3d_lighting.relight                  # الويب بيستخدمها لتحريك الضوء
+
+def run(img_bgr, params):
+    gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+
+    blurred, edges = part1_filters.process(gray, params["k"], params["sigma"],
+                                           params["low"], params["high"])       # العضو 1
+    mask, defects, skel = part2_morphology.process(gray, edges)                  # العضو 2
+    r3 = part3_features_shape.process(gray, mask, REF)                           # العضو 3
+    mesh = part4_3d_lighting.process(mask)                                       # العضو 4
+
+    defect_area = float((defects &gt; 0).sum() / max(1, (mask &gt; 0).sum()))
+    verdict = r3["verdict"]
+    if verdict == "good" and defect_area &gt; params["T_def"]:
+        verdict = "defect"
+    return {"stages": {"gray": gray, "blurred": blurred, "edges": edges, "mask": mask,
+                       "defect_map": defects, "skeleton": skel, "aligned": r3["aligned"],
+                       "diff": r3["diff"], "matches": r3["matches"]},
+            "verdict": verdict, "diff_ratio": r3["diff_ratio"], "defect_area": defect_area,
+            "n_inliers": r3["n_inliers"], "shape": r3["shape"], "mesh": mesh}</code></pre></div>
+
+  <h3>الجدول الزمني المقترح (عدّلوه على موعد التسليم الفعلي)</h3>
+  <div class="timeline">
+    <div class="tl"><b>اليوم 1 إلى 2: الأساس</b>العضو 1 يحمّل الداتا ويجهّزها. العضو 5 يفتح الـ repo ويبعت الهيكل. الكل يقرا قسم 4 (العقد) ويتفق عليه. العضو 3 يجرّب SURF في نفس اليوم.</div>
+    <div class="tl"><b>الأسبوع 1: الدوال الأساسية</b>كل عضو يشتغل على ملفه لوحده ويشغّله على الداتا (<code>python -m parts.partN_...</code>) من غير ما يستنى حد. العضو 5 يبني الـ UI على بيانات وهمية.</div>
+    <div class="tl"><b>الأسبوع 2: التجميع</b>ربط ملفات الأجزاء الأربعة في <code>pipeline.run</code>. ضبط الـ thresholds (العضو 3). تقييم IoU (العضو 2). ربط الـ 3D viewer بالإضاءة (4 و5).</div>
+    <div class="tl"><b>الأسبوع 3: الصقل والتقرير</b>إصلاح المشاكل، اختبار على 20 صورة، فيديو الـ demo، والتقرير والـ slides.</div>
+  </div>
+  <div class="note warn"><strong>قاعدة الاتصال:</strong> لو عضو اتأخر، التاني بيكمل على نتيجة <code>cv2</code> بسيطة جوه ملفه (للتجربة بس). ولو الـ 3D أو SURF طلعوا صعبين، ما تأجلوش الباقي. المشروع بيشتغل بدونهم (بقرار أبسط) وبتضيفوهم بعدين.</div>
+</section>
+
+<!-- ================= COVERAGE ================= -->
+<section id="coverage">
+  <h2>7. تغطية مواضيع المادة (للـ Proposal)</h2>
+  <p class="sub">كل موضوع من الكورس فين بيتطبق ومين مسؤول عنه.</p>
+  <div class="cov">
+    <div>Gaussian filter <span class="o o1">1</span></div>
+    <div>Canny edge detection <span class="o o1">1</span></div>
+    <div>Dilation / Erosion <span class="o o2">2</span></div>
+    <div>Opening / Closing <span class="o o2">2</span></div>
+    <div>Hit-or-Miss <span class="o o2">2</span></div>
+    <div>Top-hat / Bottom-hat <span class="o o2">2</span></div>
+    <div>Thinning / Thickening <span class="o o2">2</span></div>
+    <div>SURF <span class="o o3">3</span></div>
+    <div>Vertices / Edges / Faces <span class="o o3">3</span></div>
+    <div>N-gon + Translate/Scale/Rotate <span class="o o3">3</span></div>
+    <div>Point Cloud (Open3D) <span class="o o4">4</span></div>
+    <div>3D Mesh <span class="o o4">4</span></div>
+    <div>Phong illumination <span class="o o4">4</span></div>
+    <div>Point / Spot / Directional light <span class="o o4">4</span></div>
+    <div>واجهة الويب (UI) <span class="o o5">5</span></div>
+    <div>التجميع والتقرير والـ demo <span class="o o5">5</span></div>
+  </div>
+</section>
+
+<!-- ================= PROPOSAL ================= -->
+<section id="proposal">
+  <h2>8. نص جاهز للـ Proposal (إنجليزي)</h2>
+  <p class="sub">انسخه وعدّل الأسماء. فيه الفكرة وتوزيع المهام اللي المهندسة طالباهم.</p>
+  <div class="codebox"><span class="lbl">proposal.txt</span><button>نسخ</button><pre><code>Project Title: Smart Part Inspector &amp; 3D Relight Studio
+
+1. Idea (brief)
+We propose a web-based computer-vision system that inspects small industrial parts
+from a single photo. The user uploads an image; the system denoises it (Gaussian
+filter), extracts its edges (Canny), cleans them with morphological operations
+(opening/closing, top-hat/bottom-hat, thinning) to obtain the part mask and detect
+surface defects, matches the part to a defect-free reference using SURF features and
+a homography, and classifies it as good or defective. The part's outline is then
+represented as vertices, edges and faces (including an n-gon fit), lifted to a
+2.5D point cloud and reconstructed as a 3D mesh with Open3D, and rendered in the
+browser under the Phong illumination model with point, spot and directional lights.
+No machine-learning model is trained; all stages are classical computer vision.
+Data: public MVTec AD dataset (metal_nut category).
+
+2. Task distribution
+Member 1 - Data preparation, Gaussian filter, Canny edge detection.
+Member 2 - Morphological operations, defect detection (top/bottom-hat), thinning/thickening.
+Member 3 - SURF matching and homography, reference comparison, shape representation and n-gon.
+Member 4 - Point cloud and 3D mesh (Open3D), Phong model, point/spot/directional lights.
+Member 5 - Web interface (backend + frontend), system integration, documentation and demo.</code></pre></div>
+</section>
+
+<!-- ================= RISKS ================= -->
+<section id="risks">
+  <h2>9. المخاطر المتوقعة وحلولها</h2>
+  <table>
+    <tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr>
+    <tr><td><b>SURF مش شغال</b></td><td>patented ومش موجود في <code>pip</code> حتى مع contrib</td><td>fallback لـ SIFT تلقائي (خطوة 1 للعضو 3)، أو بناء OpenCV من الـ source مع <code>OPENCV_ENABLE_NONFREE=ON</code></td></tr>
+    <tr><td>الـ alignment بيفشل</td><td>صورة مقلوبة (<code>flip</code>) أو إضاءة مختلفة جداً</td><td>اعتبرها <code>match_failed</code> وده سلوك مقبول. ولو كتير، زوّد <code>hessianThreshold</code> قليل أو طبّع الإضاءة</td></tr>
+    <tr><td>الـ mask فيها فتحة أو ضوضاء</td><td>حدود Canny مش مقفولة</td><td>Closing أكبر، أو <code>RETR_CCOMP</code> للـ holes</td></tr>
+    <tr><td>Poisson mesh منفوخ</td><td>Point cloud قليل أو normals مش متسقة</td><td>قلل <code>step</code>، أو Ball Pivoting، أو نموذج جاهز كـ fallback</td></tr>
+    <tr><td>الـ threshold بيدي false alarms</td><td>اختلاف إضاءة بين الصور</td><td>طبّع الإضاءة قبل <code>absdiff</code> واضبط الـ threshold من <code>train_good</code></td></tr>
+    <tr><td>IoU للعيوب منخفض</td><td>العيوب صغيرة ورفيعة</td><td>طبيعي. اشرح الأسباب في التقرير، فالتحليل أهم من الرقم</td></tr>
+    <tr><td>PyVista على السيرفر</td><td>بيحتاج offscreen rendering</td><td>استخدمه لأشكال التقرير على جهازك بس. الويب بيعتمد على NumPy + three.js</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>المصادر:</b>
+  <a href="https://www.mvtec.com/company/research/datasets/mvtec-ad/downloads" target="_blank" rel="noopener">صفحة تحميل MVTec AD الرسمية</a> ·
+  <a href="https://forum.opencv.org/t/attributeerror-module-cv2-xfeatures2d-has-no-attribute-surf-create/18450" target="_blank" rel="noopener">منتدى OpenCV: SURF_create غير متاح</a> ·
+  ملفات السكشن (Sec 1, 2, 3, 4, 6).
+</div></footer>
+
+<button class="themebtn" id="themebtn" type="button">🌓 الوضع</button>
+
+<script>
+/* theme toggle */
+(function(){
+  var b=document.getElementById('themebtn'), r=document.documentElement;
+  b.addEventListener('click',function(){
+    var dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  });
+})();
+/* copy buttons */
+document.querySelectorAll('.codebox button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var t=btn.parentElement.querySelector('code').innerText;
+    var done=function(){var o=btn.textContent;btn.textContent='تم ✓';setTimeout(function(){btn.textContent=o},1200)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  });
+});
+/* per-viewer conveniences: names + step checkboxes */
+function ls(){try{return window.localStorage}catch(e){return null}}
+(function(){
+  var s=ls();
+  document.querySelectorAll('.who-name').forEach(function(el){
+    var k='name_'+el.dataset.k, v=null; try{v=s&&s.getItem(k)}catch(e){}
+    if(v) el.textContent=v;
+    el.addEventListener('input',function(){try{s&&s.setItem(k,el.textContent)}catch(e){}});
+  });
+  document.querySelectorAll('.member').forEach(function(m,mi){
+    m.querySelectorAll('ol.steps > li').forEach(function(li,i){
+      var key='step_'+mi+'_'+i, cb=document.createElement('input');
+      cb.type='checkbox'; cb.title='خلصت الخطوة دي';
+      var t=li.querySelector('.t'); if(!t) return;
+      t.prepend(cb);
+      var on=false; try{on=s&&s.getItem(key)==='1'}catch(e){}
+      if(on){cb.checked=true;li.classList.add('done')}
+      cb.addEventListener('change',function(){
+        li.classList.toggle('done',cb.checked);
+        try{s&&s.setItem(key,cb.checked?'1':'0')}catch(e){}
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
