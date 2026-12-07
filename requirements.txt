@@ -2,3 +2,4 @@ numpy
 opencv-contrib-python
 matplotlib
 pytest
+mahotas
