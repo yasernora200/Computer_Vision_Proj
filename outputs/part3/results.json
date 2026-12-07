@@ -9,7 +9,7 @@
       "ORB",
       "SURF (mahotas) with SIFT fallback only if mahotas is unavailable"
     ],
-    "data_dir": "/home/hatch/workspace/goals/github/files/repos/Pattern-Recognition/data_mirror/metal_nut/test",
+    "data_dir": "MVTec AD metal_nut test split (local mirror)",
     "n_runs": 19
   },
   "runs": [
@@ -25,7 +25,7 @@
           "n_inliers": 13,
           "inlier_ratio": 0.65,
           "homography_found": true,
-          "runtime_ms": 11.93
+          "runtime_ms": 12.23
         },
         {
           "method": "SURF (mahotas)",
@@ -35,7 +35,7 @@
           "n_inliers": 10,
           "inlier_ratio": 0.119,
           "homography_found": true,
-          "runtime_ms": 652.11
+          "runtime_ms": 663.93
         }
       ],
       "hough": {
@@ -160,7 +160,7 @@
           "n_inliers": 8,
           "inlier_ratio": 0.4444,
           "homography_found": true,
-          "runtime_ms": 15.2
+          "runtime_ms": 16.85
         },
         {
           "method": "SURF (mahotas)",
@@ -170,7 +170,7 @@
           "n_inliers": 13,
           "inlier_ratio": 0.1477,
           "homography_found": true,
-          "runtime_ms": 628.78
+          "runtime_ms": 628.77
         }
       ],
       "hough": {
@@ -290,7 +290,7 @@
           "n_inliers": 7,
           "inlier_ratio": 0.5385,
           "homography_found": true,
-          "runtime_ms": 18.43
+          "runtime_ms": 13.57
         },
         {
           "method": "SURF (mahotas)",
@@ -300,7 +300,7 @@
           "n_inliers": 19,
           "inlier_ratio": 0.1881,
           "homography_found": true,
-          "runtime_ms": 675.05
+          "runtime_ms": 620.04
         }
       ],
       "hough": {
@@ -420,7 +420,7 @@
           "n_inliers": 6,
           "inlier_ratio": 0.75,
           "homography_found": true,
-          "runtime_ms": 10.26
+          "runtime_ms": 10.89
         },
         {
           "method": "SURF (mahotas)",
@@ -430,7 +430,7 @@
           "n_inliers": 5,
           "inlier_ratio": 0.0676,
           "homography_found": true,
-          "runtime_ms": 638.77
+          "runtime_ms": 623.96
         }
       ],
       "hough": {
@@ -565,7 +565,7 @@
           "n_inliers": 4,
           "inlier_ratio": 0.5,
           "homography_found": true,
-          "runtime_ms": 13.68
+          "runtime_ms": 12.9
         },
         {
           "method": "SURF (mahotas)",
@@ -575,7 +575,7 @@
           "n_inliers": 9,
           "inlier_ratio": 0.1034,
           "homography_found": true,
-          "runtime_ms": 631.36
+          "runtime_ms": 620.64
         }
       ],
       "hough": {
@@ -695,7 +695,7 @@
           "n_inliers": 4,
           "inlier_ratio": 0.4,
           "homography_found": true,
-          "runtime_ms": 15.51
+          "runtime_ms": 15.38
         },
         {
           "method": "SURF (mahotas)",
@@ -705,7 +705,7 @@
           "n_inliers": 14,
           "inlier_ratio": 0.1273,
           "homography_found": true,
-          "runtime_ms": 632.1
+          "runtime_ms": 625.14
         }
       ],
       "hough": {
@@ -807,7 +807,7 @@
           "n_inliers": 4,
           "inlier_ratio": 0.4,
           "homography_found": true,
-          "runtime_ms": 15.16
+          "runtime_ms": 16.26
         },
         {
           "method": "SURF (mahotas)",
@@ -817,7 +817,7 @@
           "n_inliers": 13,
           "inlier_ratio": 0.1461,
           "homography_found": true,
-          "runtime_ms": 633.27
+          "runtime_ms": 628.42
         }
       ],
       "hough": {
@@ -937,7 +937,7 @@
           "n_inliers": 0,
           "inlier_ratio": 0.0,
           "homography_found": false,
-          "runtime_ms": 11.12
+          "runtime_ms": 9.71
         },
         {
           "method": "SURF (mahotas)",
@@ -947,7 +947,7 @@
           "n_inliers": 12,
           "inlier_ratio": 0.1237,
           "homography_found": true,
-          "runtime_ms": 755.78
+          "runtime_ms": 622.04
         }
       ],
       "hough": {
@@ -1072,7 +1072,7 @@
           "n_inliers": 6,
           "inlier_ratio": 0.2857,
           "homography_found": true,
-          "runtime_ms": 31.22
+          "runtime_ms": 30.32
         },
         {
           "method": "SURF (mahotas)",
@@ -1082,7 +1082,7 @@
           "n_inliers": 16,
           "inlier_ratio": 0.1702,
           "homography_found": true,
-          "runtime_ms": 671.68
+          "runtime_ms": 626.84
         }
       ],
       "hough": {
@@ -1190,7 +1190,7 @@
           "n_inliers": 6,
           "inlier_ratio": 0.6,
           "homography_found": true,
-          "runtime_ms": 12.53
+          "runtime_ms": 13.5
         },
         {
           "method": "SURF (mahotas)",
@@ -1200,7 +1200,7 @@
           "n_inliers": 21,
           "inlier_ratio": 0.2188,
           "homography_found": true,
-          "runtime_ms": 663.67
+          "runtime_ms": 627.12
         }
       ],
       "hough": {
@@ -1334,7 +1334,7 @@
           "n_inliers": 10,
           "inlier_ratio": 0.5556,
           "homography_found": true,
-          "runtime_ms": 11.66
+          "runtime_ms": 12.56
         },
         {
           "method": "SURF (mahotas)",
@@ -1344,7 +1344,7 @@
           "n_inliers": 10,
           "inlier_ratio": 0.122,
           "homography_found": true,
-          "runtime_ms": 636.25
+          "runtime_ms": 624.64
         }
       ],
       "hough": {
@@ -1470,7 +1470,7 @@
           "n_inliers": 0,
           "inlier_ratio": 0.0,
           "homography_found": false,
-          "runtime_ms": 9.59
+          "runtime_ms": 9.71
         },
         {
           "method": "SURF (mahotas)",
@@ -1480,7 +1480,7 @@
           "n_inliers": 9,
           "inlier_ratio": 0.15,
           "homography_found": true,
-          "runtime_ms": 619.37
+          "runtime_ms": 606.68
         }
       ],
       "hough": {
@@ -1574,7 +1574,7 @@
           "n_inliers": 0,
           "inlier_ratio": 0.0,
           "homography_found": false,
-          "runtime_ms": 9.8
+          "runtime_ms": 9.9
         },
         {
           "method": "SURF (mahotas)",
@@ -1584,7 +1584,7 @@
           "n_inliers": 8,
           "inlier_ratio": 0.125,
           "homography_found": true,
-          "runtime_ms": 622.91
+          "runtime_ms": 640.71
         }
       ],
       "hough": {
@@ -1680,7 +1680,7 @@
           "n_inliers": 4,
           "inlier_ratio": 0.5714,
           "homography_found": true,
-          "runtime_ms": 16.86
+          "runtime_ms": 10.84
         },
         {
           "method": "SURF (mahotas)",
@@ -1690,7 +1690,7 @@
           "n_inliers": 7,
           "inlier_ratio": 0.0854,
           "homography_found": true,
-          "runtime_ms": 761.35
+          "runtime_ms": 617.62
         }
       ],
       "hough": {
@@ -1779,7 +1779,7 @@
           "n_inliers": 0,
           "inlier_ratio": 0.0,
           "homography_found": false,
-          "runtime_ms": 9.46
+          "runtime_ms": 9.32
         },
         {
           "method": "SURF (mahotas)",
@@ -1789,7 +1789,7 @@
           "n_inliers": 8,
           "inlier_ratio": 0.1404,
           "homography_found": true,
-          "runtime_ms": 619.08
+          "runtime_ms": 613.39
         }
       ],
       "hough": {
@@ -1878,7 +1878,7 @@
           "n_inliers": 0,
           "inlier_ratio": 0.0,
           "homography_found": false,
-          "runtime_ms": 12.49
+          "runtime_ms": 13.09
         },
         {
           "method": "SURF (mahotas)",
@@ -1888,7 +1888,7 @@
           "n_inliers": 12,
           "inlier_ratio": 0.1165,
           "homography_found": true,
-          "runtime_ms": 629.69
+          "runtime_ms": 636.07
         }
       ],
       "hough": {
@@ -2007,7 +2007,7 @@
           "n_inliers": 11,
           "inlier_ratio": 0.4231,
           "homography_found": true,
-          "runtime_ms": 15.87
+          "runtime_ms": 17.95
         },
         {
           "method": "SURF (mahotas)",
@@ -2017,7 +2017,7 @@
           "n_inliers": 15,
           "inlier_ratio": 0.1351,
           "homography_found": true,
-          "runtime_ms": 629.28
+          "runtime_ms": 626.97
         }
       ],
       "hough": {
@@ -2131,7 +2131,7 @@
           "n_inliers": 9,
           "inlier_ratio": 0.5625,
           "homography_found": true,
-          "runtime_ms": 12.03
+          "runtime_ms": 13.46
         },
         {
           "method": "SURF (mahotas)",
@@ -2141,7 +2141,7 @@
           "n_inliers": 15,
           "inlier_ratio": 0.1648,
           "homography_found": true,
-          "runtime_ms": 634.11
+          "runtime_ms": 628.25
         }
       ],
       "hough": {
@@ -2267,7 +2267,7 @@
           "n_inliers": 8,
           "inlier_ratio": 0.4211,
           "homography_found": true,
-          "runtime_ms": 15.4
+          "runtime_ms": 14.55
         },
         {
           "method": "SURF (mahotas)",
@@ -2277,7 +2277,7 @@
           "n_inliers": 11,
           "inlier_ratio": 0.1294,
           "homography_found": true,
-          "runtime_ms": 636.26
+          "runtime_ms": 621.33
         }
       ],
       "hough": {
@@ -2394,13 +2394,13 @@
           "mean_good_matches": 17.0,
           "mean_inliers": 9.3333,
           "mean_inlier_ratio": 0.5443,
-          "mean_runtime_ms": 15.1867
+          "mean_runtime_ms": 14.2167
         },
         "SURF (mahotas)": {
           "mean_good_matches": 91.0,
           "mean_inliers": 14.0,
           "mean_inlier_ratio": 0.1516,
-          "mean_runtime_ms": 651.98
+          "mean_runtime_ms": 637.58
         }
       },
       "mean_hough_lines": 4.0,
@@ -2417,13 +2417,13 @@
           "mean_good_matches": 9.0,
           "mean_inliers": 4.5,
           "mean_inlier_ratio": 0.5125,
-          "mean_runtime_ms": 13.6525
+          "mean_runtime_ms": 13.8575
         },
         "SURF (mahotas)": {
           "mean_good_matches": 90.0,
           "mean_inliers": 10.25,
           "mean_inlier_ratio": 0.1111,
-          "mean_runtime_ms": 633.875
+          "mean_runtime_ms": 624.54
         }
       },
       "mean_hough_lines": 3.5,
@@ -2440,13 +2440,13 @@
           "mean_good_matches": 13.0,
           "mean_inliers": 5.5,
           "mean_inlier_ratio": 0.3603,
-          "mean_runtime_ms": 16.6325
+          "mean_runtime_ms": 16.5225
         },
         "SURF (mahotas)": {
           "mean_good_matches": 92.25,
           "mean_inliers": 14.75,
           "mean_inlier_ratio": 0.1587,
-          "mean_runtime_ms": 681.845
+          "mean_runtime_ms": 625.16
         }
       },
       "mean_hough_lines": 4.0,
@@ -2463,13 +2463,13 @@
           "mean_good_matches": 3.0,
           "mean_inliers": 1.0,
           "mean_inlier_ratio": 0.1429,
-          "mean_runtime_ms": 11.4275
+          "mean_runtime_ms": 9.9425
         },
         "SURF (mahotas)": {
           "mean_good_matches": 65.75,
           "mean_inliers": 8.0,
           "mean_inlier_ratio": 0.1252,
-          "mean_runtime_ms": 655.6775
+          "mean_runtime_ms": 619.6
         }
       },
       "mean_hough_lines": 0.25,
@@ -2486,13 +2486,13 @@
           "mean_good_matches": 16.5,
           "mean_inliers": 7.0,
           "mean_inlier_ratio": 0.3517,
-          "mean_runtime_ms": 13.9475
+          "mean_runtime_ms": 14.7625
         },
         "SURF (mahotas)": {
           "mean_good_matches": 97.5,
           "mean_inliers": 13.25,
           "mean_inlier_ratio": 0.1364,
-          "mean_runtime_ms": 632.335
+          "mean_runtime_ms": 628.155
         }
       },
       "mean_hough_lines": 3.75,
