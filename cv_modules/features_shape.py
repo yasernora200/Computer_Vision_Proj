@@ -39,6 +39,8 @@ SIFT numbers must never be reported as SURF.
 Main entry points for Member 5
 ------------------------------
 - ``process(reference, query, out_dir=None)``: one reference/query pair.
+- ``align_to_reference(query, reference, method="SURF")``: real
+  SURF/ORB + homography alignment replacing ``cv_modules/align_stub.py``.
 - ``run_dataset(data_dir, out_dir)``: the fixed 19-image evaluation
   (reference ``good/000.png``; 3 good controls + 4 images per defect
   class) writing ``results.json`` and representative figures.
@@ -216,6 +218,55 @@ def draw_matches(ref_gray, query_gray, result, max_draw=40):
         None,
         flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS,
     )
+
+
+def align_to_reference(query, reference, method="SURF"):
+    """Align a query image to the reference frame with feature homography.
+
+    This is the real Member 3 alignment API expected by
+    ``cv_modules/morphology.py``; it replaces the temporary
+    ``cv_modules/align_stub.py`` stand-in. Matching uses the same fixed
+    protocol as the Part 3 comparison: 512x512 grayscale, Gaussian blur,
+    query -> reference kNN + Lowe ratio, RANSAC homography.
+
+    Returns a dictionary with the aligned grayscale image, the 3x3
+    homography (as nested lists, or ``None`` if estimation failed), and
+    matching quality metrics. If alignment fails, ``aligned`` is the
+    unmodified 512x512 query image so downstream code can still run.
+    """
+    ref = load_gray_512(reference)
+    qry = load_gray_512(query)
+    ref_blurred = blur_for_matching(ref)
+    qry_blurred = blur_for_matching(qry)
+
+    t0 = time.perf_counter()
+    kp_query, des_query, norm, label = extract_features(qry_blurred, method)
+    kp_ref, des_ref, _, _ = extract_features(ref_blurred, method)
+    good = good_matches(des_query, des_ref, norm)
+
+    homography = None
+    inliers = 0
+    aligned = qry.copy()
+    if len(good) >= 4:
+        src = np.float32([kp_query[m.queryIdx].pt for m in good]).reshape(-1, 1, 2)
+        dst = np.float32([kp_ref[m.trainIdx].pt for m in good]).reshape(-1, 1, 2)
+        estimated, mask = cv2.findHomography(src, dst, cv2.RANSAC, 5.0)
+        if estimated is not None and mask is not None:
+            homography = estimated
+            inliers = int(mask.sum())
+            aligned = cv2.warpPerspective(qry, homography, (ref.shape[1], ref.shape[0]))
+
+    return {
+        "aligned": aligned,
+        "homography": homography.tolist() if homography is not None else None,
+        "method": label,
+        "n_keypoints_ref": int(len(kp_ref)),
+        "n_keypoints_query": int(len(kp_query)),
+        "n_good_matches": int(len(good)),
+        "n_inliers": int(inliers),
+        "inlier_ratio": round(float(inliers / len(good)), 4) if good else 0.0,
+        "runtime_ms": round(float((time.perf_counter() - t0) * 1000.0), 2),
+    }
 
 
 # ----------------------------------------------------------------------
@@ -455,6 +506,10 @@ def run_dataset(data_dir, out_dir="outputs/part3", representative_figures=True):
                 for m in record["matching"]
             ))
 
+    try:
+        display_data_dir = str(data_dir.resolve().relative_to(Path.cwd().resolve()))
+    except Exception:
+        display_data_dir = "MVTec AD metal_nut test split (local mirror)"
     aggregate = {
         "metadata": {
             "member": "Member 3 — Yahya (features & shape)",
@@ -463,7 +518,7 @@ def run_dataset(data_dir, out_dir="outputs/part3", representative_figures=True):
             "matching_direction": "query -> reference",
             "matching_rule": "kNN k=2 + Lowe ratio 0.75; RANSAC homography inliers as accuracy proxy",
             "methods": ["ORB", "SURF (mahotas) with SIFT fallback only if mahotas is unavailable"],
-            "data_dir": str(data_dir),
+            "data_dir": display_data_dir,
             "n_runs": len(runs),
         },
         "runs": runs,
@@ -499,6 +554,7 @@ def run_dataset(data_dir, out_dir="outputs/part3", representative_figures=True):
 __all__ = [
     "process",
     "run_dataset",
+    "align_to_reference",
     "match_features",
     "detect_hough_lines",
     "detect_hough_circles",
