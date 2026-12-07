@@ -1,0 +1,2506 @@
+{
+  "metadata": {
+    "member": "Member 3 \u2014 Yahya (features & shape)",
+    "reference": "good/000.png",
+    "preprocessing": "grayscale -> resize 512x512 -> Gaussian blur 5x5 sigma=1.0 for matching; Canny 50/150 L2gradient for Hough lines",
+    "matching_direction": "query -> reference",
+    "matching_rule": "kNN k=2 + Lowe ratio 0.75; RANSAC homography inliers as accuracy proxy",
+    "methods": [
+      "ORB",
+      "SURF (mahotas) with SIFT fallback only if mahotas is unavailable"
+    ],
+    "data_dir": "/home/hatch/workspace/goals/github/files/repos/Pattern-Recognition/data_mirror/metal_nut/test",
+    "n_runs": 19
+  },
+  "runs": [
+    {
+      "image": "good/001.png",
+      "defect_type": "good",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 481,
+          "n_good_matches": 20,
+          "n_inliers": 13,
+          "inlier_ratio": 0.65,
+          "homography_found": true,
+          "runtime_ms": 11.93
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 980,
+          "n_good_matches": 84,
+          "n_inliers": 10,
+          "inlier_ratio": 0.119,
+          "homography_found": true,
+          "runtime_ms": 652.11
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            222,
+            36,
+            327,
+            115
+          ],
+          [
+            377,
+            359,
+            476,
+            227
+          ],
+          [
+            178,
+            400,
+            281,
+            478
+          ],
+          [
+            33,
+            289,
+            119,
+            174
+          ]
+        ],
+        "hole_circles": [
+          [
+            257,
+            259,
+            65
+          ]
+        ],
+        "outer_circles": [
+          [
+            256,
+            257,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            200,
+            39
+          ],
+          [
+            79,
+            120
+          ],
+          [
+            113,
+            181
+          ],
+          [
+            39,
+            316
+          ],
+          [
+            123,
+            436
+          ],
+          [
+            178,
+            400
+          ],
+          [
+            320,
+            472
+          ],
+          [
+            434,
+            388
+          ],
+          [
+            396,
+            334
+          ],
+          [
+            472,
+            200
+          ],
+          [
+            390,
+            79
+          ],
+          [
+            330,
+            116
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132118.0,
+        "perimeter": 1618.3,
+        "circularity": 0.634,
+        "radial_std_ratio": 0.1113,
+        "mean_radius": 206.1
+      },
+      "figures": {
+        "matches_orb": "figures/good_001/matches_orb.png",
+        "matches_surf": "figures/good_001/matches_surf.png",
+        "hough": "figures/good_001/hough.png",
+        "polygon": "figures/good_001/polygon.png"
+      }
+    },
+    {
+      "image": "good/002.png",
+      "defect_type": "good",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 644,
+          "n_good_matches": 18,
+          "n_inliers": 8,
+          "inlier_ratio": 0.4444,
+          "homography_found": true,
+          "runtime_ms": 15.2
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 993,
+          "n_good_matches": 88,
+          "n_inliers": 13,
+          "inlier_ratio": 0.1477,
+          "homography_found": true,
+          "runtime_ms": 628.78
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            33,
+            281,
+            117,
+            177
+          ],
+          [
+            174,
+            396,
+            274,
+            477
+          ],
+          [
+            233,
+            35,
+            341,
+            122
+          ],
+          [
+            175,
+            396,
+            277,
+            478
+          ]
+        ],
+        "hole_circles": [
+          [
+            255,
+            257,
+            83
+          ]
+        ],
+        "outer_circles": [
+          [
+            253,
+            256,
+            222
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            215,
+            37
+          ],
+          [
+            84,
+            116
+          ],
+          [
+            119,
+            172
+          ],
+          [
+            36,
+            301
+          ],
+          [
+            117,
+            432
+          ],
+          [
+            174,
+            396
+          ],
+          [
+            293,
+            479
+          ],
+          [
+            421,
+            407
+          ],
+          [
+            393,
+            341
+          ],
+          [
+            476,
+            219
+          ],
+          [
+            405,
+            91
+          ],
+          [
+            339,
+            119
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131562.0,
+        "perimeter": 1613.8,
+        "circularity": 0.6348,
+        "radial_std_ratio": 0.1071,
+        "mean_radius": 207.7
+      },
+      "figures": {}
+    },
+    {
+      "image": "good/003.png",
+      "defect_type": "good",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 566,
+          "n_good_matches": 13,
+          "n_inliers": 7,
+          "inlier_ratio": 0.5385,
+          "homography_found": true,
+          "runtime_ms": 18.43
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 962,
+          "n_good_matches": 101,
+          "n_inliers": 19,
+          "inlier_ratio": 0.1881,
+          "homography_found": true,
+          "runtime_ms": 675.05
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            36,
+            217,
+            149,
+            137
+          ],
+          [
+            120,
+            348,
+            212,
+            479
+          ],
+          [
+            292,
+            41,
+            367,
+            148
+          ],
+          [
+            355,
+            379,
+            475,
+            295
+          ]
+        ],
+        "hole_circles": [
+          [
+            254,
+            260,
+            85
+          ]
+        ],
+        "outer_circles": [
+          [
+            254,
+            259,
+            225
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            121,
+            83
+          ],
+          [
+            141,
+            142
+          ],
+          [
+            30,
+            274
+          ],
+          [
+            76,
+            392
+          ],
+          [
+            131,
+            369
+          ],
+          [
+            212,
+            479
+          ],
+          [
+            386,
+            436
+          ],
+          [
+            363,
+            375
+          ],
+          [
+            474,
+            296
+          ],
+          [
+            433,
+            127
+          ],
+          [
+            370,
+            148
+          ],
+          [
+            289,
+            38
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132441.5,
+        "perimeter": 1627.1,
+        "circularity": 0.6287,
+        "radial_std_ratio": 0.1135,
+        "mean_radius": 203.1
+      },
+      "figures": {}
+    },
+    {
+      "image": "bent/000.png",
+      "defect_type": "bent",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 292,
+          "n_good_matches": 8,
+          "n_inliers": 6,
+          "inlier_ratio": 0.75,
+          "homography_found": true,
+          "runtime_ms": 10.26
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 991,
+          "n_good_matches": 74,
+          "n_inliers": 5,
+          "inlier_ratio": 0.0676,
+          "homography_found": true,
+          "runtime_ms": 638.77
+        }
+      ],
+      "hough": {
+        "line_count": 5,
+        "lines": [
+          [
+            412,
+            272,
+            438,
+            135
+          ],
+          [
+            70,
+            377,
+            93,
+            255
+          ],
+          [
+            135,
+            75,
+            257,
+            98
+          ],
+          [
+            419,
+            258,
+            459,
+            135
+          ],
+          [
+            242,
+            409,
+            377,
+            432
+          ]
+        ],
+        "hole_circles": [
+          [
+            259,
+            257,
+            60
+          ]
+        ],
+        "outer_circles": [
+          [
+            257,
+            259,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            323,
+            44
+          ],
+          [
+            258,
+            98
+          ],
+          [
+            127,
+            75
+          ],
+          [
+            47,
+            177
+          ],
+          [
+            93,
+            251
+          ],
+          [
+            70,
+            383
+          ],
+          [
+            171,
+            466
+          ],
+          [
+            248,
+            420
+          ],
+          [
+            382,
+            443
+          ],
+          [
+            464,
+            340
+          ],
+          [
+            473,
+            140
+          ],
+          [
+            426,
+            208
+          ],
+          [
+            437,
+            126
+          ]
+        ],
+        "vertex_count": 13,
+        "contour_area": 138782.5,
+        "perimeter": 1772.3,
+        "circularity": 0.5552,
+        "radial_std_ratio": 0.1217,
+        "mean_radius": 207.8
+      },
+      "figures": {
+        "matches_orb": "figures/bent_000/matches_orb.png",
+        "matches_surf": "figures/bent_000/matches_surf.png",
+        "hough": "figures/bent_000/hough.png",
+        "polygon": "figures/bent_000/polygon.png"
+      }
+    },
+    {
+      "image": "bent/001.png",
+      "defect_type": "bent",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 338,
+          "n_good_matches": 8,
+          "n_inliers": 4,
+          "inlier_ratio": 0.5,
+          "homography_found": true,
+          "runtime_ms": 13.68
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 967,
+          "n_good_matches": 87,
+          "n_inliers": 9,
+          "inlier_ratio": 0.1034,
+          "homography_found": true,
+          "runtime_ms": 631.36
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            383,
+            78,
+            406,
+            206
+          ],
+          [
+            308,
+            412,
+            431,
+            390
+          ],
+          [
+            72,
+            132,
+            201,
+            109
+          ],
+          [
+            104,
+            312,
+            126,
+            436
+          ]
+        ],
+        "hole_circles": [
+          [
+            255,
+            257,
+            57
+          ]
+        ],
+        "outer_circles": [
+          [
+            251,
+            250,
+            217
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            233,
+            35
+          ],
+          [
+            203,
+            107
+          ],
+          [
+            70,
+            134
+          ],
+          [
+            33,
+            273
+          ],
+          [
+            104,
+            312
+          ],
+          [
+            131,
+            445
+          ],
+          [
+            272,
+            482
+          ],
+          [
+            309,
+            412
+          ],
+          [
+            440,
+            386
+          ],
+          [
+            479,
+            239
+          ],
+          [
+            407,
+            207
+          ],
+          [
+            379,
+            71
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131852.5,
+        "perimeter": 1627.8,
+        "circularity": 0.6253,
+        "radial_std_ratio": 0.1144,
+        "mean_radius": 205.8
+      },
+      "figures": {}
+    },
+    {
+      "image": "bent/002.png",
+      "defect_type": "bent",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 485,
+          "n_good_matches": 10,
+          "n_inliers": 4,
+          "inlier_ratio": 0.4,
+          "homography_found": true,
+          "runtime_ms": 15.51
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 986,
+          "n_good_matches": 110,
+          "n_inliers": 14,
+          "inlier_ratio": 0.1273,
+          "homography_found": true,
+          "runtime_ms": 632.1
+        }
+      ],
+      "hough": {
+        "line_count": 1,
+        "lines": [
+          [
+            413,
+            237,
+            414,
+            139
+          ]
+        ],
+        "hole_circles": [
+          [
+            256,
+            256,
+            83
+          ]
+        ],
+        "outer_circles": [
+          [
+            256,
+            260,
+            222
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            300,
+            38
+          ],
+          [
+            233,
+            98
+          ],
+          [
+            101,
+            96
+          ],
+          [
+            36,
+            261
+          ],
+          [
+            95,
+            277
+          ],
+          [
+            92,
+            407
+          ],
+          [
+            256,
+            478
+          ],
+          [
+            279,
+            416
+          ],
+          [
+            412,
+            418
+          ],
+          [
+            477,
+            257
+          ],
+          [
+            413,
+            237
+          ],
+          [
+            415,
+            101
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132338.0,
+        "perimeter": 1655.1,
+        "circularity": 0.607,
+        "radial_std_ratio": 0.1302,
+        "mean_radius": 207.2
+      },
+      "figures": {}
+    },
+    {
+      "image": "bent/003.png",
+      "defect_type": "bent",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 456,
+          "n_good_matches": 10,
+          "n_inliers": 4,
+          "inlier_ratio": 0.4,
+          "homography_found": true,
+          "runtime_ms": 15.16
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 984,
+          "n_good_matches": 89,
+          "n_inliers": 13,
+          "inlier_ratio": 0.1461,
+          "homography_found": true,
+          "runtime_ms": 633.27
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            116,
+            81,
+            243,
+            94
+          ],
+          [
+            82,
+            390,
+            89,
+            321
+          ],
+          [
+            279,
+            416,
+            384,
+            428
+          ],
+          [
+            414,
+            250,
+            428,
+            120
+          ]
+        ],
+        "hole_circles": [
+          [
+            251,
+            257,
+            61
+          ]
+        ],
+        "outer_circles": [
+          [
+            254,
+            259,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            296,
+            38
+          ],
+          [
+            248,
+            94
+          ],
+          [
+            114,
+            82
+          ],
+          [
+            35,
+            208
+          ],
+          [
+            95,
+            262
+          ],
+          [
+            84,
+            405
+          ],
+          [
+            205,
+            477
+          ],
+          [
+            266,
+            415
+          ],
+          [
+            400,
+            427
+          ],
+          [
+            472,
+            303
+          ],
+          [
+            415,
+            248
+          ],
+          [
+            426,
+            115
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131963.5,
+        "perimeter": 1720.7,
+        "circularity": 0.5601,
+        "radial_std_ratio": 0.1387,
+        "mean_radius": 204.4
+      },
+      "figures": {}
+    },
+    {
+      "image": "color/000.png",
+      "defect_type": "color",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 342,
+          "n_good_matches": 3,
+          "n_inliers": 0,
+          "inlier_ratio": 0.0,
+          "homography_found": false,
+          "runtime_ms": 11.12
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 976,
+          "n_good_matches": 97,
+          "n_inliers": 12,
+          "inlier_ratio": 0.1237,
+          "homography_found": true,
+          "runtime_ms": 755.78
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            273,
+            416,
+            415,
+            408
+          ],
+          [
+            102,
+            305,
+            107,
+            405
+          ],
+          [
+            407,
+            94,
+            414,
+            235
+          ],
+          [
+            99,
+            108,
+            224,
+            101
+          ]
+        ],
+        "hole_circles": [
+          [
+            256,
+            256,
+            57
+          ]
+        ],
+        "outer_circles": [
+          [
+            260,
+            257,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            247,
+            33
+          ],
+          [
+            225,
+            99
+          ],
+          [
+            79,
+            119
+          ],
+          [
+            33,
+            259
+          ],
+          [
+            101,
+            293
+          ],
+          [
+            113,
+            429
+          ],
+          [
+            264,
+            480
+          ],
+          [
+            295,
+            415
+          ],
+          [
+            426,
+            403
+          ],
+          [
+            480,
+            256
+          ],
+          [
+            414,
+            224
+          ],
+          [
+            399,
+            83
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132056.0,
+        "perimeter": 1606.6,
+        "circularity": 0.6429,
+        "radial_std_ratio": 0.1054,
+        "mean_radius": 210.7
+      },
+      "figures": {
+        "matches_orb": "figures/color_000/matches_orb.png",
+        "matches_surf": "figures/color_000/matches_surf.png",
+        "hough": "figures/color_000/hough.png",
+        "polygon": "figures/color_000/polygon.png"
+      }
+    },
+    {
+      "image": "color/001.png",
+      "defect_type": "color",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 572,
+          "n_good_matches": 21,
+          "n_inliers": 6,
+          "inlier_ratio": 0.2857,
+          "homography_found": true,
+          "runtime_ms": 31.22
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 1003,
+          "n_good_matches": 94,
+          "n_inliers": 16,
+          "inlier_ratio": 0.1702,
+          "homography_found": true,
+          "runtime_ms": 671.68
+        }
+      ],
+      "hough": {
+        "line_count": 2,
+        "lines": [
+          [
+            231,
+            420,
+            357,
+            458
+          ],
+          [
+            411,
+            286,
+            451,
+            153
+          ]
+        ],
+        "hole_circles": [
+          [
+            257,
+            259,
+            60
+          ]
+        ],
+        "outer_circles": [
+          [
+            256,
+            259,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            343,
+            52
+          ],
+          [
+            280,
+            101
+          ],
+          [
+            146,
+            63
+          ],
+          [
+            51,
+            169
+          ],
+          [
+            94,
+            236
+          ],
+          [
+            58,
+            364
+          ],
+          [
+            160,
+            462
+          ],
+          [
+            230,
+            420
+          ],
+          [
+            358,
+            458
+          ],
+          [
+            460,
+            351
+          ],
+          [
+            413,
+            286
+          ],
+          [
+            450,
+            147
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131730.0,
+        "perimeter": 1639.0,
+        "circularity": 0.6163,
+        "radial_std_ratio": 0.1121,
+        "mean_radius": 203.1
+      },
+      "figures": {}
+    },
+    {
+      "image": "color/002.png",
+      "defect_type": "color",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 526,
+          "n_good_matches": 10,
+          "n_inliers": 6,
+          "inlier_ratio": 0.6,
+          "homography_found": true,
+          "runtime_ms": 12.53
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 980,
+          "n_good_matches": 96,
+          "n_inliers": 21,
+          "inlier_ratio": 0.2188,
+          "homography_found": true,
+          "runtime_ms": 663.67
+        }
+      ],
+      "hough": {
+        "line_count": 5,
+        "lines": [
+          [
+            360,
+            370,
+            457,
+            289
+          ],
+          [
+            130,
+            359,
+            233,
+            481
+          ],
+          [
+            271,
+            36,
+            353,
+            133
+          ],
+          [
+            36,
+            230,
+            129,
+            152
+          ],
+          [
+            128,
+            358,
+            232,
+            481
+          ]
+        ],
+        "hole_circles": [
+          [
+            251,
+            259,
+            86
+          ]
+        ],
+        "outer_circles": [
+          [
+            251,
+            254,
+            220
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            266,
+            34
+          ],
+          [
+            110,
+            87
+          ],
+          [
+            128,
+            152
+          ],
+          [
+            36,
+            230
+          ],
+          [
+            83,
+            274
+          ],
+          [
+            30,
+            283
+          ],
+          [
+            85,
+            405
+          ],
+          [
+            142,
+            378
+          ],
+          [
+            253,
+            483
+          ],
+          [
+            389,
+            434
+          ],
+          [
+            371,
+            363
+          ],
+          [
+            475,
+            272
+          ],
+          [
+            430,
+            123
+          ],
+          [
+            355,
+            134
+          ]
+        ],
+        "vertex_count": 14,
+        "contour_area": 129071.5,
+        "perimeter": 1720.8,
+        "circularity": 0.5478,
+        "radial_std_ratio": 0.1426,
+        "mean_radius": 203.3
+      },
+      "figures": {}
+    },
+    {
+      "image": "color/003.png",
+      "defect_type": "color",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 428,
+          "n_good_matches": 18,
+          "n_inliers": 10,
+          "inlier_ratio": 0.5556,
+          "homography_found": true,
+          "runtime_ms": 11.66
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 997,
+          "n_good_matches": 82,
+          "n_inliers": 10,
+          "inlier_ratio": 0.122,
+          "homography_found": true,
+          "runtime_ms": 636.25
+        }
+      ],
+      "hough": {
+        "line_count": 5,
+        "lines": [
+          [
+            189,
+            406,
+            302,
+            476
+          ],
+          [
+            205,
+            42,
+            315,
+            110
+          ],
+          [
+            397,
+            325,
+            470,
+            207
+          ],
+          [
+            37,
+            304,
+            104,
+            196
+          ],
+          [
+            37,
+            305,
+            104,
+            197
+          ]
+        ],
+        "hole_circles": [
+          [
+            257,
+            259,
+            64
+          ]
+        ],
+        "outer_circles": [
+          [
+            256,
+            259,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            187,
+            44
+          ],
+          [
+            68,
+            137
+          ],
+          [
+            104,
+            196
+          ],
+          [
+            40,
+            322
+          ],
+          [
+            133,
+            445
+          ],
+          [
+            190,
+            406
+          ],
+          [
+            323,
+            473
+          ],
+          [
+            440,
+            384
+          ],
+          [
+            401,
+            319
+          ],
+          [
+            471,
+            196
+          ],
+          [
+            372,
+            67
+          ],
+          [
+            316,
+            110
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132546.0,
+        "perimeter": 1640.9,
+        "circularity": 0.6186,
+        "radial_std_ratio": 0.1157,
+        "mean_radius": 203.5
+      },
+      "figures": {}
+    },
+    {
+      "image": "flip/000.png",
+      "defect_type": "flip",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 241,
+          "n_good_matches": 1,
+          "n_inliers": 0,
+          "inlier_ratio": 0.0,
+          "homography_found": false,
+          "runtime_ms": 9.59
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 767,
+          "n_good_matches": 60,
+          "n_inliers": 9,
+          "inlier_ratio": 0.15,
+          "homography_found": true,
+          "runtime_ms": 619.37
+        }
+      ],
+      "hough": {
+        "line_count": 0,
+        "lines": [],
+        "hole_circles": [
+          [
+            255,
+            256,
+            58
+          ]
+        ],
+        "outer_circles": [],
+        "hole_found": true,
+        "outer_circle_missing": true
+      },
+      "polygon": {
+        "vertices": [
+          [
+            208,
+            34
+          ],
+          [
+            83,
+            115
+          ],
+          [
+            99,
+            247
+          ],
+          [
+            38,
+            308
+          ],
+          [
+            122,
+            432
+          ],
+          [
+            245,
+            414
+          ],
+          [
+            308,
+            475
+          ],
+          [
+            436,
+            390
+          ],
+          [
+            419,
+            265
+          ],
+          [
+            479,
+            203
+          ],
+          [
+            391,
+            75
+          ],
+          [
+            241,
+            88
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 129304.0,
+        "perimeter": 1671.3,
+        "circularity": 0.5817,
+        "radial_std_ratio": 0.1244,
+        "mean_radius": 203.8
+      },
+      "figures": {
+        "matches_orb": "figures/flip_000/matches_orb.png",
+        "matches_surf": "figures/flip_000/matches_surf.png",
+        "hough": "figures/flip_000/hough.png",
+        "polygon": "figures/flip_000/polygon.png"
+      }
+    },
+    {
+      "image": "flip/001.png",
+      "defect_type": "flip",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 172,
+          "n_good_matches": 2,
+          "n_inliers": 0,
+          "inlier_ratio": 0.0,
+          "homography_found": false,
+          "runtime_ms": 9.8
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 764,
+          "n_good_matches": 64,
+          "n_inliers": 8,
+          "inlier_ratio": 0.125,
+          "homography_found": true,
+          "runtime_ms": 622.91
+        }
+      ],
+      "hough": {
+        "line_count": 1,
+        "lines": [
+          [
+            341,
+            460,
+            388,
+            355
+          ]
+        ],
+        "hole_circles": [
+          [
+            255,
+            259,
+            69
+          ]
+        ],
+        "outer_circles": [],
+        "hole_found": true,
+        "outer_circle_missing": true
+      },
+      "polygon": {
+        "vertices": [
+          [
+            181,
+            44
+          ],
+          [
+            127,
+            164
+          ],
+          [
+            49,
+            174
+          ],
+          [
+            39,
+            292
+          ],
+          [
+            164,
+            384
+          ],
+          [
+            180,
+            467
+          ],
+          [
+            290,
+            477
+          ],
+          [
+            411,
+            338
+          ],
+          [
+            469,
+            337
+          ],
+          [
+            462,
+            171
+          ],
+          [
+            332,
+            104
+          ],
+          [
+            341,
+            43
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 129395.5,
+        "perimeter": 1640.0,
+        "circularity": 0.6046,
+        "radial_std_ratio": 0.1201,
+        "mean_radius": 197.6
+      },
+      "figures": {}
+    },
+    {
+      "image": "flip/002.png",
+      "defect_type": "flip",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 174,
+          "n_good_matches": 7,
+          "n_inliers": 4,
+          "inlier_ratio": 0.5714,
+          "homography_found": true,
+          "runtime_ms": 16.86
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 773,
+          "n_good_matches": 82,
+          "n_inliers": 7,
+          "inlier_ratio": 0.0854,
+          "homography_found": true,
+          "runtime_ms": 761.35
+        }
+      ],
+      "hough": {
+        "line_count": 0,
+        "lines": [],
+        "hole_circles": [
+          [
+            255,
+            256,
+            68
+          ]
+        ],
+        "outer_circles": [],
+        "hole_found": true,
+        "outer_circle_missing": true
+      },
+      "polygon": {
+        "vertices": [
+          [
+            243,
+            29
+          ],
+          [
+            153,
+            132
+          ],
+          [
+            69,
+            128
+          ],
+          [
+            35,
+            270
+          ],
+          [
+            135,
+            359
+          ],
+          [
+            134,
+            443
+          ],
+          [
+            272,
+            477
+          ],
+          [
+            360,
+            380
+          ],
+          [
+            443,
+            384
+          ],
+          [
+            482,
+            239
+          ],
+          [
+            382,
+            153
+          ],
+          [
+            387,
+            66
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 129867.0,
+        "perimeter": 1629.8,
+        "circularity": 0.6144,
+        "radial_std_ratio": 0.1142,
+        "mean_radius": 202.9
+      },
+      "figures": {}
+    },
+    {
+      "image": "flip/003.png",
+      "defect_type": "flip",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 214,
+          "n_good_matches": 2,
+          "n_inliers": 0,
+          "inlier_ratio": 0.0,
+          "homography_found": false,
+          "runtime_ms": 9.46
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 721,
+          "n_good_matches": 57,
+          "n_inliers": 8,
+          "inlier_ratio": 0.1404,
+          "homography_found": true,
+          "runtime_ms": 619.08
+        }
+      ],
+      "hough": {
+        "line_count": 0,
+        "lines": [],
+        "hole_circles": [
+          [
+            256,
+            256,
+            68
+          ]
+        ],
+        "outer_circles": [],
+        "hole_found": true,
+        "outer_circle_missing": true
+      },
+      "polygon": {
+        "vertices": [
+          [
+            296,
+            32
+          ],
+          [
+            157,
+            122
+          ],
+          [
+            103,
+            89
+          ],
+          [
+            38,
+            215
+          ],
+          [
+            121,
+            331
+          ],
+          [
+            95,
+            410
+          ],
+          [
+            216,
+            473
+          ],
+          [
+            335,
+            394
+          ],
+          [
+            415,
+            416
+          ],
+          [
+            475,
+            306
+          ],
+          [
+            399,
+            176
+          ],
+          [
+            419,
+            94
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 128914.5,
+        "perimeter": 1642.1,
+        "circularity": 0.6008,
+        "radial_std_ratio": 0.113,
+        "mean_radius": 204.5
+      },
+      "figures": {}
+    },
+    {
+      "image": "scratch/000.png",
+      "defect_type": "scratch",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 475,
+          "n_good_matches": 5,
+          "n_inliers": 0,
+          "inlier_ratio": 0.0,
+          "homography_found": false,
+          "runtime_ms": 12.49
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 990,
+          "n_good_matches": 103,
+          "n_inliers": 12,
+          "inlier_ratio": 0.1165,
+          "homography_found": true,
+          "runtime_ms": 629.69
+        }
+      ],
+      "hough": {
+        "line_count": 3,
+        "lines": [
+          [
+            412,
+            286,
+            454,
+            162
+          ],
+          [
+            228,
+            419,
+            349,
+            460
+          ],
+          [
+            190,
+            72,
+            279,
+            101
+          ]
+        ],
+        "hole_circles": [
+          [
+            256,
+            259,
+            86
+          ]
+        ],
+        "outer_circles": [
+          [
+            257,
+            257,
+            223
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            351,
+            55
+          ],
+          [
+            282,
+            101
+          ],
+          [
+            151,
+            60
+          ],
+          [
+            55,
+            158
+          ],
+          [
+            95,
+            231
+          ],
+          [
+            56,
+            359
+          ],
+          [
+            159,
+            461
+          ],
+          [
+            227,
+            419
+          ],
+          [
+            355,
+            460
+          ],
+          [
+            457,
+            357
+          ],
+          [
+            413,
+            293
+          ],
+          [
+            454,
+            153
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132214.0,
+        "perimeter": 1638.4,
+        "circularity": 0.6189,
+        "radial_std_ratio": 0.1135,
+        "mean_radius": 202.6
+      },
+      "figures": {
+        "matches_orb": "figures/scratch_000/matches_orb.png",
+        "matches_surf": "figures/scratch_000/matches_surf.png",
+        "hough": "figures/scratch_000/hough.png",
+        "polygon": "figures/scratch_000/polygon.png"
+      }
+    },
+    {
+      "image": "scratch/001.png",
+      "defect_type": "scratch",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 727,
+          "n_good_matches": 26,
+          "n_inliers": 11,
+          "inlier_ratio": 0.4231,
+          "homography_found": true,
+          "runtime_ms": 15.87
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 990,
+          "n_good_matches": 111,
+          "n_inliers": 15,
+          "inlier_ratio": 0.1351,
+          "homography_found": true,
+          "runtime_ms": 629.28
+        }
+      ],
+      "hough": {
+        "line_count": 3,
+        "lines": [
+          [
+            416,
+            285,
+            456,
+            160
+          ],
+          [
+            57,
+            357,
+            99,
+            233
+          ],
+          [
+            161,
+            58,
+            271,
+            95
+          ]
+        ],
+        "hole_circles": [
+          [
+            256,
+            256,
+            57
+          ]
+        ],
+        "outer_circles": [
+          [
+            255,
+            260,
+            223
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            345,
+            53
+          ],
+          [
+            285,
+            99
+          ],
+          [
+            157,
+            57
+          ],
+          [
+            55,
+            159
+          ],
+          [
+            98,
+            228
+          ],
+          [
+            58,
+            364
+          ],
+          [
+            160,
+            462
+          ],
+          [
+            232,
+            416
+          ],
+          [
+            363,
+            456
+          ],
+          [
+            457,
+            356
+          ],
+          [
+            416,
+            286
+          ],
+          [
+            456,
+            158
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131915.5,
+        "perimeter": 1637.5,
+        "circularity": 0.6182,
+        "radial_std_ratio": 0.1123,
+        "mean_radius": 202.2
+      },
+      "figures": {}
+    },
+    {
+      "image": "scratch/002.png",
+      "defect_type": "scratch",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 433,
+          "n_good_matches": 16,
+          "n_inliers": 9,
+          "inlier_ratio": 0.5625,
+          "homography_found": true,
+          "runtime_ms": 12.03
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 987,
+          "n_good_matches": 91,
+          "n_inliers": 15,
+          "inlier_ratio": 0.1648,
+          "homography_found": true,
+          "runtime_ms": 634.11
+        }
+      ],
+      "hough": {
+        "line_count": 5,
+        "lines": [
+          [
+            82,
+            388,
+            94,
+            283
+          ],
+          [
+            281,
+            418,
+            388,
+            431
+          ],
+          [
+            316,
+            417,
+            385,
+            422
+          ],
+          [
+            417,
+            251,
+            430,
+            123
+          ],
+          [
+            121,
+            82,
+            242,
+            96
+          ]
+        ],
+        "hole_circles": [
+          [
+            253,
+            261,
+            62
+          ]
+        ],
+        "outer_circles": [
+          [
+            254,
+            260,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            303,
+            40
+          ],
+          [
+            248,
+            96
+          ],
+          [
+            116,
+            82
+          ],
+          [
+            36,
+            207
+          ],
+          [
+            95,
+            263
+          ],
+          [
+            82,
+            402
+          ],
+          [
+            200,
+            477
+          ],
+          [
+            266,
+            418
+          ],
+          [
+            401,
+            429
+          ],
+          [
+            470,
+            322
+          ],
+          [
+            416,
+            250
+          ],
+          [
+            429,
+            118
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 132200.0,
+        "perimeter": 1612.1,
+        "circularity": 0.6393,
+        "radial_std_ratio": 0.1064,
+        "mean_radius": 208.7
+      },
+      "figures": {}
+    },
+    {
+      "image": "scratch/003.png",
+      "defect_type": "scratch",
+      "matching": [
+        {
+          "method": "ORB",
+          "n_keypoints_ref": 858,
+          "n_keypoints_query": 499,
+          "n_good_matches": 19,
+          "n_inliers": 8,
+          "inlier_ratio": 0.4211,
+          "homography_found": true,
+          "runtime_ms": 15.4
+        },
+        {
+          "method": "SURF (mahotas)",
+          "n_keypoints_ref": 988,
+          "n_keypoints_query": 988,
+          "n_good_matches": 85,
+          "n_inliers": 11,
+          "inlier_ratio": 0.1294,
+          "homography_found": true,
+          "runtime_ms": 636.26
+        }
+      ],
+      "hough": {
+        "line_count": 4,
+        "lines": [
+          [
+            391,
+            340,
+            476,
+            227
+          ],
+          [
+            179,
+            402,
+            278,
+            479
+          ],
+          [
+            231,
+            42,
+            326,
+            116
+          ],
+          [
+            35,
+            285,
+            111,
+            184
+          ]
+        ],
+        "hole_circles": [
+          [
+            255,
+            255,
+            80
+          ]
+        ],
+        "outer_circles": [
+          [
+            256,
+            259,
+            224
+          ]
+        ],
+        "hole_found": true,
+        "outer_circle_missing": false
+      },
+      "polygon": {
+        "vertices": [
+          [
+            193,
+            42
+          ],
+          [
+            77,
+            126
+          ],
+          [
+            112,
+            183
+          ],
+          [
+            41,
+            320
+          ],
+          [
+            120,
+            434
+          ],
+          [
+            176,
+            401
+          ],
+          [
+            314,
+            475
+          ],
+          [
+            432,
+            393
+          ],
+          [
+            394,
+            337
+          ],
+          [
+            473,
+            202
+          ],
+          [
+            393,
+            82
+          ],
+          [
+            331,
+            118
+          ]
+        ],
+        "vertex_count": 12,
+        "contour_area": 131864.5,
+        "perimeter": 1628.4,
+        "circularity": 0.6249,
+        "radial_std_ratio": 0.1116,
+        "mean_radius": 205.4
+      },
+      "figures": {}
+    }
+  ],
+  "summary_by_class": {
+    "good": {
+      "n_images": 3,
+      "matching": {
+        "ORB": {
+          "mean_good_matches": 17.0,
+          "mean_inliers": 9.3333,
+          "mean_inlier_ratio": 0.5443,
+          "mean_runtime_ms": 15.1867
+        },
+        "SURF (mahotas)": {
+          "mean_good_matches": 91.0,
+          "mean_inliers": 14.0,
+          "mean_inlier_ratio": 0.1516,
+          "mean_runtime_ms": 651.98
+        }
+      },
+      "mean_hough_lines": 4.0,
+      "hole_found": "3/3",
+      "outer_found": "3/3",
+      "mean_polygon_vertices": 12.0,
+      "mean_circularity": 0.6325,
+      "mean_radial_std_ratio": 0.1106
+    },
+    "bent": {
+      "n_images": 4,
+      "matching": {
+        "ORB": {
+          "mean_good_matches": 9.0,
+          "mean_inliers": 4.5,
+          "mean_inlier_ratio": 0.5125,
+          "mean_runtime_ms": 13.6525
+        },
+        "SURF (mahotas)": {
+          "mean_good_matches": 90.0,
+          "mean_inliers": 10.25,
+          "mean_inlier_ratio": 0.1111,
+          "mean_runtime_ms": 633.875
+        }
+      },
+      "mean_hough_lines": 3.5,
+      "hole_found": "4/4",
+      "outer_found": "4/4",
+      "mean_polygon_vertices": 12.25,
+      "mean_circularity": 0.5869,
+      "mean_radial_std_ratio": 0.1263
+    },
+    "color": {
+      "n_images": 4,
+      "matching": {
+        "ORB": {
+          "mean_good_matches": 13.0,
+          "mean_inliers": 5.5,
+          "mean_inlier_ratio": 0.3603,
+          "mean_runtime_ms": 16.6325
+        },
+        "SURF (mahotas)": {
+          "mean_good_matches": 92.25,
+          "mean_inliers": 14.75,
+          "mean_inlier_ratio": 0.1587,
+          "mean_runtime_ms": 681.845
+        }
+      },
+      "mean_hough_lines": 4.0,
+      "hole_found": "4/4",
+      "outer_found": "4/4",
+      "mean_polygon_vertices": 12.5,
+      "mean_circularity": 0.6064,
+      "mean_radial_std_ratio": 0.119
+    },
+    "flip": {
+      "n_images": 4,
+      "matching": {
+        "ORB": {
+          "mean_good_matches": 3.0,
+          "mean_inliers": 1.0,
+          "mean_inlier_ratio": 0.1429,
+          "mean_runtime_ms": 11.4275
+        },
+        "SURF (mahotas)": {
+          "mean_good_matches": 65.75,
+          "mean_inliers": 8.0,
+          "mean_inlier_ratio": 0.1252,
+          "mean_runtime_ms": 655.6775
+        }
+      },
+      "mean_hough_lines": 0.25,
+      "hole_found": "4/4",
+      "outer_found": "0/4",
+      "mean_polygon_vertices": 12.0,
+      "mean_circularity": 0.6004,
+      "mean_radial_std_ratio": 0.1179
+    },
+    "scratch": {
+      "n_images": 4,
+      "matching": {
+        "ORB": {
+          "mean_good_matches": 16.5,
+          "mean_inliers": 7.0,
+          "mean_inlier_ratio": 0.3517,
+          "mean_runtime_ms": 13.9475
+        },
+        "SURF (mahotas)": {
+          "mean_good_matches": 97.5,
+          "mean_inliers": 13.25,
+          "mean_inlier_ratio": 0.1364,
+          "mean_runtime_ms": 632.335
+        }
+      },
+      "mean_hough_lines": 3.75,
+      "hole_found": "4/4",
+      "outer_found": "4/4",
+      "mean_polygon_vertices": 12.0,
+      "mean_circularity": 0.6253,
+      "mean_radial_std_ratio": 0.1109
+    }
+  }
+}
