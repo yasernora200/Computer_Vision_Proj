@@ -25,6 +25,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from cv_modules.features_shape import (  # noqa: E402,F401
+    align_to_reference,
     detect_hough_circles,
     detect_hough_lines,
     fit_polygon,

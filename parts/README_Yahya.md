@@ -22,6 +22,7 @@ Member 3 is responsible for the **features and shape** stage:
   - kNN (k=2) + Lowe ratio 0.75 for both ORB and SURF;
   - RANSAC homography inliers as the accuracy proxy;
   - runtime measured for extraction + matching + RANSAC.
+- Implemented `align_to_reference(query, reference, method="SURF")`, the real SURF/ORB + homography alignment API that replaces the temporary `cv_modules/align_stub.py` stand-in expected by Member 2's morphology code.
 - Implemented two-pass Hough circle detection for the metal nut:
   - inner hole: radius 45–95;
   - outer ring: radius 140–240;
@@ -36,7 +37,8 @@ The repository already had Member 1/2 work in `cv_modules/`, while `TASKS.md` ex
 
 | Path | Purpose |
 |---|---|
-| `cv_modules/features_shape.py` | Importable Part 3 core used by the pipeline (`process`, `run_dataset`, matching, Hough, polygon). |
+| `cv_modules/features_shape.py` | Importable Part 3 core used by the pipeline (`process`, `align_to_reference`, `run_dataset`, matching, Hough, polygon). |
+| `cv_modules/__init__.py` | Updated exports so Member 3 functions are available from `cv_modules` like Member 1/2 functions. |
 | `parts/part3_features_shape.py` | Member 3 CLI wrapper promised by `TASKS.md`; re-exports the core API. |
 | `parts/run_part3_real.py` | Reproducible 19-image real-data evaluation runner. |
 | `parts/Part3_Features_Shape.ipynb` | Executed notebook with the synthetic check, real-data run, charts, figures, and findings. |
@@ -44,13 +46,14 @@ The repository already had Member 1/2 work in `cv_modules/`, while `TASKS.md` ex
 | `outputs/part3/results.json` | Aggregate Member 5-facing results for all 19 runs. |
 | `outputs/part3/summary_by_class.csv` | Per-class ORB vs SURF and shape summary table. |
 | `outputs/part3/figures/` | Representative match/Hough/polygon figures. |
+| `tests/test_features_shape.py` | Synthetic pytest coverage for polygon features, Hough hole detection, alignment, and the Member 5 `process` record. |
 
 ## How to run
 
-Install dependencies:
+Install dependencies (the repository `requirements.txt` now includes `mahotas` for real SURF):
 
 ```bash
-pip install opencv-python-headless mahotas numpy matplotlib
+pip install -r requirements.txt
 ```
 
 Run one pair:
@@ -71,7 +74,10 @@ python parts/run_part3_real.py --data-dir data/metal_nut/test --out-dir outputs/
 Member 5 can also import the stage directly:
 
 ```python
-from cv_modules.features_shape import process
+from cv_modules.features_shape import align_to_reference, process
+
+alignment = align_to_reference("data/metal_nut/test/bent/000.png", "data/metal_nut/test/good/000.png")
+print(alignment["n_inliers"], alignment["inlier_ratio"])
 
 record = process("data/metal_nut/test/good/000.png", "data/metal_nut/test/flip/000.png")
 print(record["matching"])
@@ -85,18 +91,18 @@ Reference: `good/000.png`. Queries: 3 good controls + 4 images per defect class.
 
 | Class | Method | Mean good matches | Mean inliers | Mean inlier ratio | Mean runtime |
 |---|---|---:|---:|---:|---:|
-| good | ORB | 17.0 | 9.3 | 0.544 | 17.4 ms |
-| good | SURF (mahotas) | 91.0 | 14.0 | 0.152 | 638.9 ms |
-| bent | ORB | 9.0 | 4.5 | 0.513 | 13.7 ms |
-| bent | SURF (mahotas) | 90.0 | 10.3 | 0.111 | 682.6 ms |
-| color | ORB | 13.0 | 5.5 | 0.360 | 17.1 ms |
-| color | SURF (mahotas) | 92.3 | 14.8 | 0.159 | 663.6 ms |
-| flip | ORB | 3.0 | 1.0 | 0.143 | 9.5 ms |
-| flip | SURF (mahotas) | 65.8 | 8.0 | 0.125 | 629.0 ms |
-| scratch | ORB | 16.5 | 7.0 | 0.352 | 14.3 ms |
-| scratch | SURF (mahotas) | 97.5 | 13.3 | 0.136 | 635.7 ms |
+| good | ORB | 17.0 | 9.3 | 0.544 | 14.2 ms |
+| good | SURF (mahotas) | 91.0 | 14.0 | 0.152 | 637.6 ms |
+| bent | ORB | 9.0 | 4.5 | 0.513 | 13.9 ms |
+| bent | SURF (mahotas) | 90.0 | 10.3 | 0.111 | 624.5 ms |
+| color | ORB | 13.0 | 5.5 | 0.360 | 16.5 ms |
+| color | SURF (mahotas) | 92.3 | 14.8 | 0.159 | 625.2 ms |
+| flip | ORB | 3.0 | 1.0 | 0.143 | 9.9 ms |
+| flip | SURF (mahotas) | 65.8 | 8.0 | 0.125 | 619.6 ms |
+| scratch | ORB | 16.5 | 7.0 | 0.352 | 14.8 ms |
+| scratch | SURF (mahotas) | 97.5 | 13.3 | 0.136 | 628.2 ms |
 
-Across all 19 runs, ORB produced **217** good matches and **100** inliers in about **14.3 ms** per pair on average. SURF produced **1655** good matches and **227** inliers in about **650.6 ms** per pair on average. ORB is therefore roughly **46× faster**, while SURF finds more matches and more absolute inliers but with a lower inlier ratio because its match denominator is much larger.
+Across all 19 runs, ORB produced **217** good matches and **100** inliers in about **13.8 ms** per pair on average. SURF produced **1655** good matches and **227** inliers in about **626.5 ms** per pair on average. ORB is therefore roughly **45× faster**, while SURF finds more matches and more absolute inliers but with a lower inlier ratio because its match denominator is much larger.
 
 Shape findings:
 
