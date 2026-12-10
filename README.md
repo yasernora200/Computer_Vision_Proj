@@ -67,4 +67,5 @@ MVTec AD, category `metal_nut` (Bergmann et al., CVPR 2019). Download it from th
 - **Member 1** — Data preparation, Gaussian smoothing, and Canny edge detection.
 - **Member 2** — Morphology, mask cleanup, and defect evaluation. See [Member 2 documentation](README_member2.md).
 - **Member 3** — Yahya: ORB vs SURF matching, Hough lines/circles, and polygon fitting. See [README_Yahya.md](parts/README_Yahya.md).
+- **Member 4** — Eman: 2.5D height-map mesh reconstruction, Phong lighting models (directional, point, spot), and PLY export. See [README_Eman.md](parts/README_Eman.md).
 
