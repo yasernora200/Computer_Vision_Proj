@@ -1,0 +1,38 @@
+# TEMPLATE ONLY: replace example.com, certificate paths and password-file path.
+# limit zones must be declared in nginx http context (e.g. conf.d).
+limit_req_zone $binary_remote_addr zone=smartpart_inspect:10m rate=6r/m;
+limit_conn_zone $binary_remote_addr zone=smartpart_conn:10m;
+server {
+    listen 80;
+    server_name vision.example.com;
+    return 301 https://vision.example.com$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name vision.example.com;
+    ssl_certificate /etc/letsencrypt/live/vision.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/vision.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    # Academic private demo: protect every page and API. No secrets in Git.
+    auth_basic "Smart Part academic demo";
+    auth_basic_user_file /etc/nginx/smartpart.htpasswd;
+    client_max_body_size 12m;
+    limit_conn smartpart_conn 4;
+    client_body_timeout 30s;
+    proxy_read_timeout 120s;
+    proxy_send_timeout 120s;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    location = /api/inspect {
+        limit_req zone=smartpart_inspect burst=2 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization "";
+    }
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization "";
+    }
+}

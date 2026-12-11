@@ -1,0 +1,23 @@
+# Example only: create dedicated service user and adjust paths before enabling.
+[Unit]
+Description=Smart Part academic inspection demo
+After=network.target
+
+[Service]
+Type=simple
+User=smartpart
+Group=smartpart
+WorkingDirectory=/opt/smartpart
+Environment=MPLBACKEND=Agg
+Environment=SMARTPART_V6_MODEL=/opt/smartpart/models/member5/normal_model.npz
+ExecStart=/opt/smartpart/.venv/bin/python /opt/smartpart/run_member5.py --production --port 5000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

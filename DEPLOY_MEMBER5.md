@@ -1,0 +1,26 @@
+# Smart Part V6 — release and deployment checklist
+
+## Local release gate (Windows)
+
+1. Stop the current Flask server. Back up Member 5 files, not team modules.
+2. Apply the release patch at the root of the existing feature branch. The patch deliberately does not contain `cv_modules/`, `parts/`, `data/`, the team's `.gitignore`, or `requirements.txt`.
+3. Run `prepare_member5.ps1 -ModelPath <path to the original normal_model.npz>` from the project root. It validates and copies the existing model, checks SHA256 and excludes the model from local Git staging. It does not fit a model or modify tracked team files. The model is not in the ZIP. On a different OS, transfer the authorized artifact privately to `models/member5/normal_model.npz` and exclude it from Git locally. Explicit `--model` and `SMARTPART_V6_MODEL` override the default.
+4. `python -m pytest -q -rs tests` must pass. Run `python verify_member5_parity.py <original experiment directory>/test_results.csv` to check five representative images through Flask's actual multipart inspection endpoint. Run again with `--all` before release. Numerical tolerance 1e-5 absolute/relative; prediction must also match. Do not tune threshold based on parity failures. Full data and original experiment CSV required for parity, not for reference-only demo.
+5. Install `python -m pip install -r requirements-member5-server.txt`, or `uv pip install --python <venv python> -r requirements-member5-server.txt` if the venv has no pip. This uses existing team dependencies and adds Waitress. Capture actual working dependency versions in a release note (`python -m pip freeze` or `uv pip freeze --python <venv python>`); no platform-specific lock is supplied yet.
+6. `python run_member5.py` for local Flask; `python run_member5.py --production --port 5000` for Waitress local production smoke testing. Both bind only to 127.0.0.1. `/api/health`, reference, uploads, V6 result, relight, mesh export, report, and refresh/eviction behavior need final verification.
+7. Review `git status --short --untracked-files=all`, `git diff --name-only origin/main`, and then stage explicit Member 5 paths only. Inspect staged diff before committing. Do not add dataset, model, .venv, outputs, secrets or password files. No remote writes are made by the patch.
+
+## Future server deployment (not yet performed)
+
+Proposed baseline: Linux VPS with Python 3.12, 2–4 vCPU and 4 GB RAM as a starting estimate; actual capacity depends on measured concurrency and the rest of the server's workload. OpenCV wheels may require Linux system libraries such as libGL; install only what the target distro requires. Use a dedicated unprivileged service account and separate deployment directory/venv. No Open3D or GPU is necessary for the current team modules. Browser requires WebGL 2 for 3D.
+
+- Clone/checkout the approved branch or tagged release. Install dependencies and deploy the permitted reference/model privately. The full dataset is not required for the demo, though the sample gallery only exposes files present locally.
+- Start Waitress and test locally. A single process matters: the mesh job cache is in RAM and retains only four jobs. Restart/eviction means rerunning inspection; multiple process workers would need shared cache or sticky routing. This is a small demo, not a scalable inspection service.
+- After selecting the actual domain, create an A record (and AAAA only if IPv6 works) for the chosen subdomain pointing to the VPS. Configure Nginx reverse proxy, TLS certificate and private-demo authentication. Example files here are placeholders, not installed configs. Do not overwrite other virtual hosts. Validate with `nginx -t` before reload. Open only the necessary external ports (80/443), not 5000; preserve existing administration access. Certificate issuance/renewal depends on actual DNS and server configuration.
+- Test via HTTPS on the subdomain: login, all API routes, upload bounds, rejected invalid files, 429 limits, model availability, mobile layout and browser 3D. Add monitoring and measure load. Current job cache is not user-isolated; basic auth is only a shared demo boundary, not individual accounts. Do not expose confidential industrial images, do not treat UUIDs as a full authorization scheme, and do not open the demo publicly without further security review. Keep secrets out of repository and logs.
+
+## Research and data boundaries
+
+MVTec AD (Bergmann et al., CVPR 2019): https://www.mvtec.com/research-teaching/datasets/mvtec-ad — noncommercial research dataset; check the applicable license (CC BY-NC-SA 4.0) and attribution/sharing conditions for reference images, sample gallery and derived model before any public hosting or distribution. No commercial use assumed. Private academic demo is proposed, not a legal clearance; ask the dataset provider if use is uncertain. Do not commit the full dataset or distribute the model until the relevant permissions/conditions are checked. Model is a normal-only statistical fit, not a deep network. Keep the original reference unchanged.
+
+Production references: https://flask.palletsprojects.com/en/stable/deploying/ and https://flask.palletsprojects.com/en/stable/deploying/waitress/.
